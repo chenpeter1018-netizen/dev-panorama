@@ -1,0 +1,14 @@
+# Private project records and local settings
+.panorama/
+.env*
+!.env.example
+*.pem
+*.key
+*.db
+*.sqlite*
+*.log
+node_modules/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

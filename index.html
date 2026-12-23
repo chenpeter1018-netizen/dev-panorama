@@ -1,0 +1,43 @@
+﻿<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev Panorama · 案例工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#19273b;font:14px/1.65 "Microsoft YaHei",sans-serif}button,input,select{font:inherit;color:inherit;border:0;border-radius:8px;padding:9px 14px;background:white}button{cursor:pointer;font-weight:600}button:hover{filter:brightness(.94)}aside{background:#152335;color:#cdd7e4;position:fixed;inset:0 auto 0 0;width:218px;padding:28px 17px}aside b{font:700 19px Arial;color:white;letter-spacing:-.4px}aside i{display:inline-block;color:#6de1c7;font-size:23px;margin-right:6px}aside p{padding:15px 12px;background:#223448;border-radius:10px;margin:32px 0}nav button{display:block;text-align:left;width:100%;background:none;margin:5px 0}nav button.active{background:#304659;color:#79ecd1}aside footer{position:absolute;bottom:24px;left:25px;font-size:12px}main{margin-left:218px;padding:32px 4vw;max-width:1500px}h1,h2,h3,p{margin:0}h1{font-size:26px}h2{font-size:17px;margin-bottom:13px}h3{font-size:16px}small,.muted{color:#64758a;font-size:13px}header,.row,form{display:flex;align-items:center;gap:10px;justify-content:space-between}header{margin-bottom:24px}article,form{background:white;border:1px solid #e1e6eb;border-radius:14px;padding:21px;margin-bottom:18px}form{padding:12px}input{flex:1;min-width:0}.primary{background:#087b6d;color:white}.soft{background:#e7f5f1;color:#087365}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}.hero{background:#153d43;color:white;border:0}.hero h2{font-size:22px;margin:14px 0 4px}.hero p{color:#c4dfdf}.hero button{margin-top:20px}.tag,em{font-size:12px;font-style:normal;border-radius:6px;background:#e6f5f0;color:#087365;padding:4px 8px;display:inline-block}.warn{background:#fff0d9;color:#95531c}.item{padding:14px 0;border-top:1px solid #edf0f3;overflow-wrap:anywhere}.item:last-child{padding-bottom:0}.item button,.link{padding:5px 9px;color:#087365;background:#eff7f6;font-size:13px;white-space:nowrap}.num{color:#8293a7;font:600 14px monospace}.grow{flex:1;min-width:0}progress{width:100%;accent-color:#088879;height:12px;margin:16px 0}strong{font-size:30px}code{color:#17665f;overflow-wrap:anywhere}#tools{display:flex;gap:10px;margin-bottom:18px}#tools input{border:1px solid #dde3ea}#status{color:#087365;margin-bottom:10px}.foot{font-size:12px;color:#68788b}a{color:#087365}button:disabled{opacity:.45;cursor:default}
+@media(max-width:900px){aside{position:static;width:auto;padding:12px}aside p,aside footer{display:none}nav{display:flex;overflow:auto}nav button{white-space:nowrap;width:auto}main{margin:0;padding:16px}.grid{display:block}form{flex-wrap:wrap}form input{flex-basis:100%}h1{font-size:21px}.row{flex-wrap:wrap}article{padding:16px}}
+</style>
+<aside><b><i>◩</i> Dev Panorama</b><p>拾光预约 · 网站<br><span style="color:#80dfcb;font-size:12px">教学案例　/　v0.3</span></p><nav></nav><footer>本地演示 · 无外部连接<br>示例与真实项目隔离</footer></aside>
+<main><header><div><small>拾光预约　/　摄影工作室预约网站</small><h1></h1></div><button id="reset">重置案例</button></header>
+<form><input required maxlength="120" placeholder="随手记下想法，或直接加到任务队尾…" aria-label="想法或任务"><button class="soft">记想法</button><button class="primary" value="queue">＋ 加入队列</button></form>
+<div role="status" id="status"></div><section></section><p class="foot" id="foot"></p></main>
+<script>
+const $=s=>document.querySelector(s),key='dev-panorama.demo.v1',pages=['项目总览','想法池','任务队列','团队记录','项目资源'],seed={ideas:['预约成功后生成日历提醒'],queue:['增加预约取消入口','导出本周预约清单'],logs:[]}
+let data=structuredClone(seed),page=0,local=true
+try{data=JSON.parse(localStorage.getItem(key))||data}catch{local=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{local=false}}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const resources=[
+['短信验证','测试','短信服务控制台','预约通知 · T-07','SMS_KEY → .env.test.local','sms.example.com'],
+['网站后台','测试','预约管理','查询预约与发送状态','凭据管理器 / 拾光 / 测试管理员','admin.example.com'],
+['数据库','测试','预约数据','保存时段和订单','DATABASE_URL → .env.test.local','db.example.com'],
+['网站前台','生产','用户预约页','客户选择拍摄时段','无需凭据','booking.example.com'],
+['域名与 DNS','生产','域名控制台','解析记录和续费','凭据管理器 / 域名管理','dns.example.com'],
+['ECS','生产','服务器控制台','部署预约服务','SSH 配置别名 shiguang-prod','ecs.example.com'],
+['OSS','生产','相册存储','作品图片','OSS_KEY → 部署平台环境变量','oss.example.com'],
+['CDN','生产','图片分发','缓存刷新','凭据管理器 / CDN','cdn.example.com'],
+['模型 API','测试','文案助手','生成摄影说明','MODEL_API_KEY → .env.test.local','model.example.com'],
+['GitHub','参考','开源日历组件','对照周视图交互，许可待核对','公开仓库','github.com/fullcalendar/fullcalendar'],
+['对标网站','参考','预约流程参考','比较日期选择方式','公开页面','studio.example.com']]
+const history=[['14:32','Claude Code · 测试 Agent','T-07 · 阻塞','已接手并复核模拟测试。测试环境缺少 SMS_KEY，尚未发送真实短信。下一步请项目负责人核对配置，再验证送达。'],['14:10','Codex · 后端 Agent','T-07 · 交接','已实现预约通知，模拟测试 3/3 通过。变更位于 src/notify.ts 和 tests/notify.test.ts，待验证真实短信。'],['13:40','Codex · 主 Agent','需求讨论','用户确认仅在预约成功后通知，不发送营销短信。本轮无代码变更。']]
+function list(type,limit=999){let ideas=type==='ideas';return '<article><div class="row"><h2>'+(ideas?'想法池':'排队任务')+' · '+data[type].length+'</h2><button class="link" onclick="go('+(ideas?1:2)+')">查看全部 →</button></div>'+ (data[type].slice(0,limit).map((x,i)=>'<div class="item row"><span class="num">'+(ideas?'◇':String(i+1).padStart(2,'0'))+'</span><span class="grow">'+esc(x)+'</span>'+(ideas?'<button onclick="move('+i+')">转为任务</button>':i?'<button onclick="topTask('+i+')">移至队首</button>':'<em>下一项</em>')+'</div>').join('')||'暂无记录，可在上方添加')+'</article>'}
+function logs(n=999){return '<article><div class="row"><h2>团队记录</h2><button class="link" onclick="go(3)">交接历史 →</button></div>'+[...data.logs,...history].slice(0,n).map(([t,a,b,c])=>'<div class="item"><small>'+esc(t)+'　'+esc(a)+'</small><h3>'+esc(b)+'</h3>'+esc(c)+'</div>').join('')+'</article>'}
+function showResources(){let q=$('#search').value.toLowerCase(),env=$('select').value;$('#cards').innerHTML=resources.filter(r=>(!env||r[1]===env)&&r.join(' ').toLowerCase().includes(q)).map(([a,b,c,d,e,f])=>'<article><div class="row"><h2>'+a+'</h2><em>'+b+'</em></div><b>'+c+'</b> · '+d+'<p><code>'+f+'</code></p><div class="item"><small>凭据位置 / 取用方式</small><p>'+e+'</p></div></article>').join('')||'没有匹配的资源'}
+function go(p,msg=''){page=p;$('h1').textContent=pages[p];$('nav').innerHTML=pages.map((x,i)=>'<button class="'+(i===p?'active':'')+'" onclick="go('+i+')">0'+(i+1)+'　'+x+'</button>').join('');$('#status').textContent=msg
+let hero='<article class="hero"><div class="row"><span>T-07　/　当前任务</span><em class="warn">阻塞 · 缺少配置</em></div><h2>预约成功短信通知</h2><p>Codex 已实现发送逻辑 → Claude Code 接手验证</p><p>下一步由项目负责人核对测试环境 SMS_KEY</p><button onclick="go(4);$(\'#search\').value=\'SMS_KEY\';showResources()">查找配置位置 →</button></article>'
+$('section').innerHTML=p===0?'<div class="grid">'+hero+'<article><h2>本期里程碑 · 预约上线</h2><strong>6 / 10</strong> 已验收<progress value="6" max="10"></progress><p>1 项待验收　·　1 项阻塞　·　2 项未开始</p><small>新增任务先进入队列，不计入本期范围</small></article></div><div class="grid"><div>'+list('queue',3)+list('ideas',2)+'</div>'+logs(3)+'</div>':p===1?list('ideas'):p===2?hero+list('queue'):p===3?logs():'<div id="tools"><input id="search" placeholder="搜索资源、用途、变量名…" aria-label="搜索资源"><select aria-label="环境"><option value="">全部环境</option><option>测试</option><option>生产</option><option>参考</option></select></div><div class="grid" id="cards"></div>'
+if(p===4){$('#search').oninput=$('select').onchange=showResources;showResources()}
+$('#foot').textContent='教学案例 · 记录与配置均为示例，排队不会启动 Agent。'+(local?'修改保存在当前浏览器，可重置。':'当前仅在本页临时保存。')+'请勿输入密钥。'}
+function record(action,x,p){data.logs.unshift([new Date().toLocaleTimeString('zh-CN'),'用户 · 全景台',action,x]);save();go(p,action+' · '+x)}
+$('form').onsubmit=e=>{e.preventDefault();let el=$('form input'),x=el.value.trim();if(!x)return;let q=e.submitter?.value==='queue';data[q?'queue':'ideas'].push(x);el.value='';record(q?'已加入队尾':'已记下想法',x,page===0?0:q?2:1)}
+function move(i){let x=data.ideas.splice(i,1)[0];data.queue.push(x);record('想法已转入队尾',x,2)}
+function topTask(i){let x=data.queue.splice(i,1)[0];data.queue.unshift(x);record('已移至队首',x,page)}
+$('#reset').onclick=()=>{if(confirm('清除你在此案例中添加的记录并恢复示例？')){data=structuredClone(seed);save();go(0,'示例已恢复')}}
+go(0)
+</script></html>
