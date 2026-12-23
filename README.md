@@ -1,29 +1,29 @@
-# Dev Panorama · AI 开发全景台
+﻿English · [简体中文](README.zh-CN.md)
 
-**v0.1.0-preview.1 · 中文交互原型**
+# Dev Panorama
 
-让每一个项目都拥有完整的记忆、清晰的地图、持续的计划，以及随时可以接手的 AI 开发团队。
+**v0.1.0-preview.2 · Interactive demo in English and Simplified Chinese**
 
-## 试用
+Keep track of what each AI coding tool changed, what still needs testing and who should pick up the next task.
 
-下载并解压项目，用新版 Chrome 或 Edge 打开 [index.html](index.html)。无需账号、API Key 或服务器。也可以从[官网首页草稿](site/index.html)进入。
+[Download the bilingual preview (ZIP)](https://github.com/chenpeter1018-netizen/dev-panorama/archive/refs/tags/v0.1.0-preview.2.zip) · [MIT License](LICENSE)
 
-在「拾光预约」案例里试三件事。
+## Run locally
 
-1. 输入「预约前一天提醒」，选择「记想法」，再转为任务、移至队首。
-2. 打开「团队记录」，找出 Codex 已完成的工作和 Claude Code 遇到的阻塞。
-3. 回到项目总览，点击「查找配置位置」，确认测试环境缺少哪个变量。
+Extract the ZIP and open **index.en.html** in a recent version of Chrome or Edge. For Simplified Chinese, open **index.html**. No installation, account, API key or server is required.
 
-示例中的团队记录是预设数据。新增记录保存在当前浏览器的本地存储中，受浏览器设置和文件路径影响。重置案例会清除自己添加的演示数据。请勿录入真实密钥、客户数据或私人项目资料。
+Try these steps in the sample photography booking project.
 
-## 开发方向
+1. Save an idea like “Remind clients the day before a shoot”. Add it to the queue and move it to the front.
+2. Open **Team log** to see what Codex implemented and why Claude Code could not verify SMS delivery.
+3. Return to **Overview** and choose **Find configuration** to locate the missing test variable.
 
-当前版本仅演示交互。尚未接入真实项目、AI 工具、凭据存储或云服务。项目自用记录保留在本地，不随预览版发布。
+Each language saves its own demo state in browser storage. Switching languages does not transfer entries. Resetting the demo clears your changes for that language. Do not enter secrets or private project data.
 
-- 下一步验证两个 AI 工具交接同一任务，保留平台署名、修改范围、验证结果与下一步。
-- 后续开发本地核心、CLI、MCP、Skill、工具插件和增量源码索引。
-- 计划提供开源社区版，探索年费 Pro 会员服务。功能边界、价格、上线时间尚未确定，目前不收费。
+## Scope and roadmap
 
-## 许可证
+This preview uses simulated handoffs and sample resources. It does not access your codebase, run agents, store credentials or connect to cloud services.
 
-本预览版采用 [MIT License](LICENSE)。
+We plan to test real cross-tool handoffs, build a local core and add CLI, MCP, skill and plugin integrations. Annual Pro memberships and international payments are planned. Pricing, supported countries and launch dates are undecided. No payments are accepted.
+
+The bilingual landing page drafts are in [site/](site/). This preview is distributed under the [MIT License](LICENSE).
