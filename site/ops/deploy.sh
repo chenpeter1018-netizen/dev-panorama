@@ -32,6 +32,7 @@ from pathlib import Path
 path, rev, expected = sys.argv[1:]
 out = Path(path) / 'web'
 files = ['LICENSE.txt', 'LICENSE-MIT-legacy.txt', 'site.js', 'style.css', 'media/compass.svg', 'thoth-demo.zip']
+files.extend(['download.html', 'download.en.html', 'download.css', 'media/orbit.svg', 'release.json'])
 for page in ['index.html', 'index.en.html']:
     files.extend([page, 'demo/' + page])
 for screen in ['thoth', 'overview', 'tasks', 'handoff']:
@@ -55,6 +56,37 @@ if manifest.hexdigest() != expected:
     raise SystemExit('Site manifest mismatch')
 print('Verified', len(files), 'static files')
 PY
+# Mirror only the exact public release advertised by this verified site.
+# Stage everything before touching the live symlink. Keep the previous site on failure.
+python3 - "$work/web" <<'PY'
+from hashlib import sha256
+import json, re, subprocess, sys
+from pathlib import Path
+
+web = Path(sys.argv[1])
+meta = json.loads((web / 'release.json').read_text('utf8'))
+version = meta['version']
+if not re.fullmatch(r'D[1-9][0-9]{0,4}(?:\.[0-9]{1,5}){0,2}', version):
+    raise SystemExit('Unexpected release version')
+expected = {f'Thoth-Console-{version}-{kind}.zip{ext}'
+            for kind in ('windows-x64', 'source') for ext in ('', '.sha256')}
+if len(meta['files']) != 4 or {item['name'] for item in meta['files']} != expected:
+    raise SystemExit('Unexpected release assets')
+folder = web / 'packages' / version
+folder.mkdir(parents=True)
+origin = 'https://github.com/chenpeter1018-netizen/dev-panorama/releases/download'
+for item in meta['files']:
+    name, size = item['name'], item['size']
+    if not (0 < size <= 128 * 1024 * 1024):
+        raise SystemExit('Invalid download size')
+    target = folder / name
+    subprocess.run(['curl', '-fsSL', '--proto', '=https', '--proto-redir', '=https',
+                    '--max-time', '110', '--retry', '2', '--max-filesize', str(size),
+                    f'{origin}/{version}/{name}', '-o', str(target)], check=True)
+    if target.stat().st_size != size or sha256(target.read_bytes()).hexdigest() != item['sha256']:
+        raise SystemExit('Release checksum mismatch: ' + name)
+    print('Verified', name, flush=True)
+PY
 cat > "$work/Caddyfile" <<'CFG'
 www.thothai.net {
     redir https://thothai.net{uri} permanent
@@ -74,6 +106,7 @@ thothai.net {
     header /demo/* Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
     header /media/* Cache-Control "public, max-age=3600"
     header /media/*.avif Content-Type image/avif
+    header /packages/* Content-Disposition "attachment"
     file_server
 }
 CFG

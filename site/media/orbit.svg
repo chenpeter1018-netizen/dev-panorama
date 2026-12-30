@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" fill="none">
+ <defs><radialGradient id="v"><stop offset=".37" stop-color="black"/><stop offset=".7" stop-color="#aaa"/><stop offset="1" stop-color="black"/></radialGradient><mask id="m"><circle cx="360" cy="360" r="360" fill="url(#v)"/></mask><path id="star" fill="#f9df9d" stroke="none" d="M0 -12L1.5 -1.5L9 0L1.5 1.5L0 12L-1.5 1.5L-9 0L-1.5 -1.5Z"/></defs>
+ <g mask="url(#m)" stroke="#dbbf84" stroke-width=".65">
+ <circle cx="360" cy="360" r="290"/><circle cx="360" cy="360" r="237"/><circle cx="360" cy="360" r="277" stroke-width="9" stroke-dasharray="1 5.04"/>
+ <ellipse cx="360" cy="360" rx="350" ry="105" transform="rotate(-28 360 360)"/>
+ <ellipse cx="360" cy="360" rx="350" ry="104" transform="rotate(34 360 360)"/>
+ <path d="M75 250L145 160L210 181L244 102M475 545L563 525L618 412L665 485"/>
+ <use href="#star" x="145" y="160"/><use href="#star" x="210" y="181"/><use href="#star" x="244" y="102"/>
+ <use href="#star" x="563" y="525"/><use href="#star" x="618" y="412"/><use href="#star" x="475" y="545"/>
+ </g>
+</svg>

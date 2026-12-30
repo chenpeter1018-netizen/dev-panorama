@@ -1,0 +1,72 @@
+body.downloads {
+  min-height:100vh;
+  background:radial-gradient(ellipse 80% 60% at 8% 12%,#112440 0,transparent 78%),var(--ink);
+}
+.downloads header { border-bottom:1px solid #fff2 }
+.release,.history { display:grid; grid-template-columns:1.12fr 1fr; gap:7%; align-items:center; position:relative }
+.release { padding:clamp(60px,7vw,118px) 0 }
+.release::before { content:''; position:absolute; width:55%; aspect-ratio:1; left:-12%; top:-12%; pointer-events:none;
+  background:url('media/orbit.svg') center/contain no-repeat; opacity:.42; z-index:-1 }
+.platform h1 { font:normal clamp(46px,5vw,76px)/1.13 var(--serif); letter-spacing:-.05em; padding:18px 0 22px }
+.platform p { font-size:18px; color:#d7e0ef; text-wrap:pretty }
+.platform .note,.platform small:not(.eyebrow),.how small { font-size:14px; display:block; margin-top:18px }
+.platform .note { color:#b5c1d5; max-width:470px }
+.platform .actions { justify-content:flex-start; margin-top:32px; flex-wrap:wrap }
+.platform .pill { min-height:50px; padding-inline:22px }
+.how { align-self:center; padding:clamp(24px,3vw,40px); background:var(--paper); color:var(--navy); border-radius:17px; box-shadow:0 0 0 5px #ffffff16,0 22px 60px #0003 }
+.mode { display:flex; border-bottom:1px solid var(--rule); gap:28px; color:var(--dim) }
+.mode button { border-bottom:2px solid transparent; padding:0 0 11px; font-weight:600 }
+.mode [aria-pressed=true] { color:var(--brass); border-color:#b78334 }
+.downloads .how h2 { font-size:30px; margin:24px 0 20px; letter-spacing:0 }
+.how ol { margin:0; list-style:none; counter-reset:step; padding:0 }
+.how li { counter-increment:step; display:block; position:relative; padding-left:36px; margin-bottom:18px }
+.how li::before { content:counter(step,decimal-leading-zero); position:absolute; top:1px; left:0; color:var(--brass); font:15px/1.65 Georgia,serif }
+.how small { color:var(--dim) }
+.how p { margin:0 0 14px; font-size:15px }
+.how a { display:inline-block; border-top:1px solid var(--rule); width:100%; margin-top:21px; padding-top:18px; color:var(--brass); font-size:15px; font-weight:600 }
+.how a:hover { text-decoration:underline }
+.how code { font-size:15px; background:#e8e5dc; padding:2px 5px; border-radius:4px; white-space:nowrap }
+.history { align-items:start; grid-template-columns:32fr 61fr; padding:62px 0 40px; border-top:1px solid #fff3 }
+.history>div { min-width:0 }
+.history h3 { font-size:23px; margin:0 0 12px }
+.history p { color:#c3ccda; line-height:1.9; margin:0 0 15px }
+.history .links { flex-wrap:wrap; gap:10px 24px; margin-bottom:24px }
+.history a:not(h3 a),.history button { color:var(--gold) }
+.history a:hover,.history button:hover { text-decoration:underline; text-underline-offset:4px }
+.history article+article { margin-top:38px; padding-top:26px; border-top:1px solid #fff3 }
+.history details { border-block:1px solid #fff3 }
+.history summary { font-size:16px; padding:12px 0 }
+.history code { display:block; font-size:14px; padding:14px 16px; border:1px solid #ffffff26; background:#101b32; border-radius:8px; overflow-wrap:anywhere; user-select:all }
+.file { margin:22px 0; color:var(--paper); background:var(--ink); padding:12px 0 }
+.file>div { display:flex; gap:10px; justify-content:space-between; align-items:center; margin-bottom:10px }
+.file a,.file button { background:var(--ink); font-size:14px }
+.file button { margin:8px 0 }
+.downloads footer { border-top:1px solid #fff2; padding:28px 0 40px; color:#ccc; font-size:14px }
+@media(max-width:1020px) {
+ .release { gap:5%;grid-template-columns:1fr 1fr }
+ .platform .actions { gap:9px }
+ .platform .pill { font-size:14px; min-height:46px; padding-inline:16px }
+}
+@media(max-width:800px) {
+ .release,.history { display:block; padding:44px 0 }
+ .release::before { top:-2%; width:100%; left:0 }
+ .release .platform { text-align:center }
+ .platform .actions { justify-content:center }
+ .platform h1 { font-size:clamp(36px,9vw,56px); padding:14px 0 }
+ .platform p { font-size:16px }
+ .platform small:not(.eyebrow),.platform .note { margin:14px auto 0; font-size:13px }
+ .how { margin-top:36px }
+ .how li { padding-left:30px; font-size:15px }
+ .history article { margin-top:32px }
+ .history h3 { font-size:20px }
+ .history .links { gap:10px 16px }
+}
+@media(max-width:380px) {
+ .platform .pill { padding-inline:12px; font-size:13px }
+ .how { padding:18px }
+ .downloads .how h2 { font-size:26px }
+}
+.backup { display:flex; align-items:center; flex-wrap:wrap; gap:10px 24px; margin-top:10px; font-size:14px; color:var(--gold) }
+.backup a:hover { text-decoration:underline; text-underline-offset:4px }
+@media(max-width:800px) { .backup { justify-content:center } }
+@media(max-width:440px) { .platform .actions { flex-direction:column } .platform .pill { width:min(290px,100%) } }

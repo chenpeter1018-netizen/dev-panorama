@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d1f">
+  <title>Download Thoth Console · D28.3</title>
+  <meta name="description" content="Get the Thoth Console preview for Windows, release notes, checksums and source code.">
+  <link rel="canonical" href="https://thothai.net/download.en.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://thothai.net/download.html">
+  <link rel="alternate" hreflang="en" href="https://thothai.net/download.en.html">
+  <link rel="icon" href="media/compass.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="download.css">
+  <script src="site.js" defer></script>
+</head>
+<body class="downloads">
+  <header class="wrap">
+    <a class="brand" href="index.en.html"><img src="media/compass.svg" width="36" height="36" alt="">Thoth Console</a>
+    <nav aria-label="Main">
+      <a href="index.en.html">Home</a>
+      <a href="#install">Install & update</a>
+      <a href="#history">Releases</a>
+    </nav>
+    <div class="links"><a href="download.html" lang="zh-CN">中文</a>
+      <a class="repo" href="https://github.com/chenpeter1018-netizen/dev-panorama">GitHub ↗</a></div>
+  </header>
+  <main class="wrap">
+    <div class="release">
+      <div class="platform">
+        <small class="eyebrow">D28.3　/　Windows preview</small>
+        <h1>Download Thoth Console</h1>
+        <p>Keep project progress, ideas and handoffs on your computer.</p>
+        <div class="actions">
+          <a class="pill" href="https://github.com/chenpeter1018-netizen/dev-panorama/releases/download/D28.3/Thoth-Console-D28.3-windows-x64.zip">Download Windows x64 ↓</a>
+          <a class="pill outline" href="demo/index.en.html">Try the demo →</a>
+        </div>
+        <small>Windows 10 / 11 · ZIP · 24.0 MiB · Python included</small>
+        <div class="backup"><a href="https://thothai.net/packages/D28.3/Thoth-Console-D28.3-windows-x64.zip" download>Direct download ↓</a><a href="#verify">Verify files ↓</a></div>
+        <p class="note">Unsigned preview. Verify the SHA-256 before opening. If Windows warns you, stop and verify the source.</p>
+      </div>
+      <section class="how" id="install">
+        <div class="mode" role="group" aria-label="Choose instructions">
+          <button type="button" aria-controls="new" aria-pressed="true">First install</button>
+          <button type="button" aria-controls="upgrade" aria-pressed="false">Updating</button>
+        </div>
+        <div id="new">
+          <h2>Get started</h2>
+          <ol>
+            <li>Extract the whole ZIP into a dedicated writable folder.</li>
+            <li>Open <code>Dev Panorama.exe</code>. Keep the other files in place.</li>
+            <li>Your dashboard opens in the browser. Try the sample or choose a project folder.</li>
+          </ol>
+          <small>Double-click the tray icon to reopen the dashboard.</small>
+        </div>
+        <div id="upgrade" hidden>
+          <h2>Back up first</h2>
+          <p>Save drafts, back up projects and the database, then finish active tasks.</p>
+          <p><b>D28.3+</b>　Open Data & upgrades → Software updates → Check for updates. Download and verify, then confirm restart and install.</p>
+          <p><b>≤ D28.2</b>　Quit from the tray. Keep the old folder and extract this release separately for the first upgrade.</p>
+        </div>
+        <a href="https://github.com/chenpeter1018-netizen/dev-panorama/blob/D28.3/D28.md#english">Full setup and backup guide ↗</a>
+      </section>
+    </div>
+    <section id="history" class="history">
+      <div><small class="eyebrow">Downloads</small><h2>Release history</h2>
+        <a href="https://github.com/chenpeter1018-netizen/dev-panorama/releases">All GitHub releases ↗</a>
+      </div>
+      <div>
+        <article>
+          <h3><a href="https://github.com/chenpeter1018-netizen/dev-panorama/releases/tag/D28.3">D28.3　·　Desktop preview ↗</a></h3>
+          <p>Check GitHub for updates in the app. Review the version, size and release notes, then verify your download before choosing to restart.</p>
+          <div class="links"><a href="https://github.com/chenpeter1018-netizen/dev-panorama/releases/download/D28.3/Thoth-Console-D28.3-source.zip">Source ZIP · 12.2 MiB ↓</a><a href="https://thothai.net/packages/D28.3/Thoth-Console-D28.3-source.zip" download>Direct download ↓</a><a href="LICENSE.txt">License ↗</a></div>
+          <details id="verify" open><summary>File verification & SHA-256</summary>
+            <p>Run this in PowerShell from your download folder. Do not open the ZIP if the digest differs. Keep checksum files outside the app folder.</p>
+            <code>Get-FileHash -Algorithm SHA256 .\Thoth-Console-D28.3-windows-x64.zip</code>
+          <div class="file">
+            <div><b>Windows x64</b><a href="https://thothai.net/packages/D28.3/Thoth-Console-D28.3-windows-x64.zip.sha256" download>Get checksum ↓</a></div>
+            <code>0f6a936c07cd7c9e2851d50c9207908e093800a784777bacd22bfa36007b4247</code>
+            <button type="button" data-copy data-done="Copied" data-fail="Copy the selected text manually">Copy SHA-256</button>
+          </div>
+          <div class="file">
+            <div><b>Source bundle</b><a href="https://thothai.net/packages/D28.3/Thoth-Console-D28.3-source.zip.sha256" download>Get checksum ↓</a></div>
+            <code>1a014bf4aab95e41f6dc6e0a58eaa83a404e6292466ebd92e3a7fe68950cf19c</code>
+            <button type="button" data-copy data-done="Copied" data-fail="Copy the selected text manually">Copy SHA-256</button>
+          </div>
+          </details>
+        </article>
+        <article>
+          <h3>Offline interactive demo</h3>
+          <p>Based on Dev Panorama v0.1.0-preview.2. Unzip and open index.en.html to explore the sample in your browser.</p>
+          <div class="links"><a href="thoth-demo.zip" download>Download demo ZIP ↓</a><a href="LICENSE-MIT-legacy.txt">MIT ↗</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.en.html">← Thoth Console</a><a href="https://github.com/chenpeter1018-netizen/dev-panorama/issues">Report an issue ↗</a></footer>
+</body>
+</html>

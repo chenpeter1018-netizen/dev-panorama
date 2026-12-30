@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d1f">
+  <title>下载托特控制台 · D28.3</title>
+  <meta name="description" content="下载适用于 Windows 的托特控制台、校验文件与源代码。查看安装步骤和升级说明。">
+  <link rel="canonical" href="https://thothai.net/download.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://thothai.net/download.html">
+  <link rel="alternate" hreflang="en" href="https://thothai.net/download.en.html">
+  <link rel="icon" href="media/compass.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="download.css">
+  <script src="site.js" defer></script>
+</head>
+<body class="downloads">
+  <header class="wrap">
+    <a class="brand" href="index.html"><img src="media/compass.svg" width="36" height="36" alt="">Thoth Console</a>
+    <nav aria-label="主导航">
+      <a href="index.html">官网首页</a>
+      <a href="#install">安装与升级</a>
+      <a href="#history">版本记录</a>
+    </nav>
+    <div class="links"><a href="download.en.html" lang="en">English</a>
+      <a class="repo" href="https://github.com/chenpeter1018-netizen/dev-panorama">GitHub ↗</a></div>
+  </header>
+  <main class="wrap">
+    <div class="release">
+      <div class="platform">
+        <small class="eyebrow">D28.3　/　Windows 桌面预览版</small>
+        <h1>下载托特控制台</h1>
+        <p>把进度、想法和交接记录保存在自己的电脑上。</p>
+        <div class="actions">
+          <a class="pill" href="https://github.com/chenpeter1018-netizen/dev-panorama/releases/download/D28.3/Thoth-Console-D28.3-windows-x64.zip">下载 Windows x64 ↓</a>
+          <a class="pill outline" href="demo/index.html">先试用案例 →</a>
+        </div>
+        <small>Windows 10 / 11 · ZIP · 24.0 MiB · 内含 Python</small>
+        <div class="backup"><a href="https://thothai.net/packages/D28.3/Thoth-Console-D28.3-windows-x64.zip" download>官网备用下载 ↓</a><a href="#verify">核对校验值 ↓</a></div>
+        <p class="note">预览版未做代码签名。请先核对 SHA-256，若系统提示风险，请暂停并确认来源。</p>
+      </div>
+      <section class="how" id="install">
+        <div class="mode" role="group" aria-label="选择操作">
+          <button type="button" aria-controls="new" aria-pressed="true">首次安装</button>
+          <button type="button" aria-controls="upgrade" aria-pressed="false">已有旧版</button>
+        </div>
+        <div id="new">
+          <h2>三步打开全景台</h2>
+          <ol>
+            <li>将 ZIP 完整解压到独立、可写的固定文件夹。</li>
+            <li>双击 <code>Dev Panorama.exe</code>，保留同目录的其他文件。</li>
+            <li>浏览器将打开本地全景台。先体验案例，或选择自己的项目文件夹。</li>
+          </ol>
+          <small>关掉网页后，可双击系统托盘图标再次打开。</small>
+        </div>
+        <div id="upgrade" hidden>
+          <h2>先备份，再更新</h2>
+          <p>保存草稿、备份项目和数据库，结束进行中的任务。</p>
+          <p><b>D28.3+</b>　打开「数据与升级 → 软件更新 → 检查更新」。有新版时下载并校验，确认后重启安装。</p>
+          <p><b>≤ D28.2</b>　退出旧版托盘，保留原目录，首次手动解压新版到空目录。</p>
+        </div>
+        <a href="https://github.com/chenpeter1018-netizen/dev-panorama/blob/D28.3/D28.md">完整指南与备份说明 ↗</a>
+      </section>
+    </div>
+    <section id="history" class="history">
+      <div><small class="eyebrow">下载中心</small><h2>版本记录</h2>
+        <a href="https://github.com/chenpeter1018-netizen/dev-panorama/releases">全部 GitHub 发行版 ↗</a>
+      </div>
+      <div>
+        <article>
+          <h3><a href="https://github.com/chenpeter1018-netizen/dev-panorama/releases/tag/D28.3">D28.3　·　桌面预览版 ↗</a></h3>
+          <p>支持在软件内检查 GitHub 更新。安装前可查看版本、大小和说明，核对下载内容后再决定是否重启。</p>
+          <div class="links"><a href="https://github.com/chenpeter1018-netizen/dev-panorama/releases/download/D28.3/Thoth-Console-D28.3-source.zip">源码 ZIP · 12.2 MiB ↓</a><a href="https://thothai.net/packages/D28.3/Thoth-Console-D28.3-source.zip" download>官网备用下载 ↓</a><a href="LICENSE.txt">新版许可 ↗</a></div>
+          <details id="verify" open><summary>文件校验与 SHA-256</summary>
+            <p>在下载文件夹中打开 PowerShell，运行下面的命令。结果应与 Windows 包的校验值一致。如有差异，请勿运行。校验文件无需放入程序目录。</p>
+            <code>Get-FileHash -Algorithm SHA256 .\Thoth-Console-D28.3-windows-x64.zip</code>
+          <div class="file">
+            <div><b>Windows x64</b><a href="https://thothai.net/packages/D28.3/Thoth-Console-D28.3-windows-x64.zip.sha256" download>下载校验文件 ↓</a></div>
+            <code>0f6a936c07cd7c9e2851d50c9207908e093800a784777bacd22bfa36007b4247</code>
+            <button type="button" data-copy data-done="已复制" data-fail="请手动复制选中的校验值">复制 SHA-256</button>
+          </div>
+          <div class="file">
+            <div><b>配套源码</b><a href="https://thothai.net/packages/D28.3/Thoth-Console-D28.3-source.zip.sha256" download>下载校验文件 ↓</a></div>
+            <code>1a014bf4aab95e41f6dc6e0a58eaa83a404e6292466ebd92e3a7fe68950cf19c</code>
+            <button type="button" data-copy data-done="已复制" data-fail="请手动复制选中的校验值">复制 SHA-256</button>
+          </div>
+          </details>
+        </article>
+        <article>
+          <h3>离线交互案例</h3>
+          <p>基于 Dev Panorama v0.1.0-preview.2 修订。解压后打开 index.html，在浏览器用示例数据体验。</p>
+          <div class="links"><a href="thoth-demo.zip" download>下载案例 ZIP ↓</a><a href="LICENSE-MIT-legacy.txt">MIT ↗</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Thoth Console</a><a href="https://github.com/chenpeter1018-netizen/dev-panorama/issues">反馈问题 ↗</a></footer>
+</body>
+</html>

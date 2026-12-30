@@ -20,3 +20,26 @@ for (const group of document.querySelectorAll('[role="group"]')) {
     });
   });
 }
+
+// The displayed value is the same digest shipped in the release checksum file.
+for (const btn of document.querySelectorAll('[data-copy]')) {
+  const label = btn.textContent;
+  btn.setAttribute('aria-live', 'polite');
+  let timer;
+  btn.addEventListener('click', async () => {
+    const code = btn.previousElementSibling;
+    try {
+      await navigator.clipboard.writeText(code.textContent.trim());
+      btn.textContent = btn.dataset.done;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      btn.textContent = btn.dataset.fail;
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => {btn.textContent = label;}, 3200);
+  });
+}
