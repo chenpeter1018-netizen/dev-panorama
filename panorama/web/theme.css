@@ -1,0 +1,155 @@
+/* Navigation scopes and shared appearance */
+.dpProjectNav, .dpSystemNav { --scope:#b4adff; flex:none; }
+aside .dpNavTitle { display:flex; gap:9px; color:var(--scope); align-items:center; font-weight:650; font-size:12px; padding:14px 10px 6px; letter-spacing:1px; }
+aside .dpNavTitle::before { content:""; width:7px; height:7px; background:var(--scope); border-radius:2px; }
+aside .dpNavTitle::after { content:""; height:1px; background:var(--scope); opacity:.22; flex:1; }
+aside .dpSystemNav { --scope:#68d7c9; border-top:1px solid #27504f; margin:18px -15px 0; background:#102325; padding:0 15px 18px; flex-grow:1; }
+aside .dpSystemNav button { color:#c1dad9; }
+aside :is(.dpProjectNav,.dpSystemNav) button { padding:7px 10px; }
+aside :is(.dpProjectNav,.dpSystemNav) button svg { color:var(--scope); }
+aside .dpSystemNav button.sel { background:#1c4140; color:#b5f6e7; box-shadow:inset 3px 0 var(--scope); }
+aside .dpSystemNav button:hover { background:#193538; }
+header { gap:12px; }
+header > .group:last-child { flex:none; }
+header .dpModels { flex:none; }
+header .dpGitHub { display:inline-flex; flex:none; align-items:center; gap:7px; border-radius:9px; font-weight:600; }
+@media(max-width:1250px) {
+  header .dpGitHub span { display:none; }
+}
+header [data-a="theme"] {display:inline-flex;}
+header > .group:first-child { min-width:0; white-space:nowrap; }
+header .crumb { max-width:23vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dpPair,.dpRecord,.dpTotals { display:grid; gap:16px; align-items:center; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.dpRecord { grid-template-columns:minmax(140px,1.15fr) minmax(130px,1fr) 1fr auto; background:var(--card); border:1px solid var(--border); padding:16px; border-radius:12px; }
+.dpTotals { grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); }
+.dpTotals span { background:#1e2c42; border-radius:12px; padding:14px; }
+.dpTotals b { display:block; font-size:20px; }
+.dpRecords label {display:grid;gap:6px;}
+.dpRecords :is(input,textarea,select) { min-width:0; max-width:100%; }
+.dpRecords, .dpContent { overflow-wrap:anywhere; }
+.dpRecords :is(.row,.heading) {flex-wrap:wrap;gap:10px;}
+.dpRecords summary {cursor:pointer;margin-bottom:10px;}
+.dpRecords small {display:block;color:var(--dim);}
+.dpRecords .link {text-align:left;white-space:normal; overflow-wrap:anywhere;justify-content:start;}
+.dpContent {white-space:pre-wrap;line-height:1.8;max-height:54vh;overflow:auto;}
+#dpRecError {color:#f7a5a2;}
+#dpRecError:empty, #dpThread:empty {display:none;}
+#dpThread {overflow:auto;max-height:45vh;}
+#dpThread > div {padding:14px; border-radius:14px; max-width:94%;white-space:pre-wrap;line-height:1.75;margin-bottom:14px;}
+.dpMine {background:#303763; margin-left:auto;}
+.dpReply {background:#142937;}
+.dpReply small {display:block;margin-bottom:8px;}
+@media(max-width:980px) {
+  .dpRecord {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:740px) {
+  header > .group:first-child {overflow:hidden;}
+  header > .group:last-child {gap:3px;}
+  header .crumb,header .crumb + svg {display:none;}
+  .dpPair, .dpRecord {grid-template-columns:minmax(0,1fr);}
+}
+@media(max-width:580px) {
+  header [data-a="reload"] { display:none; }
+  header [data-a="capture"] {font-size:0;gap:0;padding:8px;}
+  header > .group:first-child {font-size:0;gap:0;}
+  header [data-a="menu"] { flex:none; }
+}
+
+/* Warm paper, terracotta actions, blue-green system controls. Artwork retains its own colors. */
+:root[data-theme=light] {
+  color-scheme:light;
+  --bg:#faf9f5; --card:#fffefa; --border:#e3dfd6; --dim:#6f6960; --accent:#a44226; --green:#1a7762;
+  --ink:#302d28; --muted:#645e55; --wash:#f2efe8; --clay:#a33f21; --peach:#f6e5da; --mint:#e4f2ec;
+}
+html[data-theme=light] {
+  & body {color:var(--ink);}
+  & aside {background:#f1efe8;scrollbar-color:#cbc5bb transparent;}
+  & :is(header,dialog,.card,.switch,.composer,.configCode,.configCode .row,.tabs,.subnav,#notice,.adSheet,.dpFolder,.dpExisting,.plCanvas,.plAside,.plVision,.plCoach,.adPanel,.dpDesktop) {
+    background:var(--card)!important; border-color:var(--border)!important; color:var(--ink)!important; box-shadow:0 2px 4px #46332105!important;
+  }
+  & :is(dialog,#notice) { box-shadow:0 16px 60px #54412726!important; }
+  & dialog::backdrop {background:#32271f4d;}
+  & header {background:var(--bg)!important;}
+  & :is(h1,.hero h1) {font-family:Georgia,"Songti SC","SimSun",serif;font-weight:650;letter-spacing:.1px;}
+  & :is(.brand,.switch b,h1,h2,h3,h4,strong,b,legend,summary,.lead,label,textarea,input,select,option,.branch,.adBubble,.event,.person,.dpTotals span,.dpContent,td,th) { color:var(--ink)!important; }
+  & :is(p,small,.mut,.subtitle,.crumb,.adDetails,.hint,time,.headnote,.event span,.dpRecords small,.dpPreview small,.heading p) {color:var(--muted)!important;text-shadow:none!important;}
+  & :is(button, .quiet, .text, .outline) {color:#524b43!important;box-shadow:none;}
+  & :is(button:hover:not(:disabled), .dpGitHub:hover, .switch:hover, .pick:hover) { color:var(--ink)!important; background:#eae5dc!important; }
+  & :is(.soft,button.sel,.chosen,.plOptions label:has(:checked),.adBubble.me,.dpMine,.adPills .chosen,.adMode .soft,.dpModels,.tabs .sel) {
+    color:#8d351d!important;background:var(--peach)!important;border-color:#edc7b1!important;
+  }
+  & :is(.primary,.projectIcon,.plSteps .on span,.stRoute em,button.primary:hover:not(:disabled)) {
+    background:#b9502e!important;color:white!important;border-color:#af4526!important;box-shadow:none!important;
+  }
+  & .primary :is(b,small,span,svg) {color:white!important;}
+  & :is(a,.link,h2 svg,.plMark,.plSteps .on, .plCoach b, .adTitle svg, #dpModelLabel) {color:var(--clay)!important;}
+  & :is(.dpNavTitle,.dpProjectNav) { --scope:#a54b2c; }
+  & .dpProjectNav button.sel {box-shadow:inset 3px 0 var(--scope)!important;}
+  & .dpProjectNav button small {background:#e9dfd1;}
+  & .dpSystemNav {background:#e3ece8;border-color:#c9dcd3;}
+  & .dpSystemNav, & .dpSystemNav .dpNavTitle { --scope:#21675e; }
+  & .dpSystemNav button {color:#295b53!important;}
+  & .dpSystemNav :is(button.sel,button:hover) {background:#cfe3db!important;color:#154e46!important;}
+  & :is(input:not([type=checkbox]),textarea,select,#advisor .adInput) {
+    background:#fffefa!important;border-color:#d5cec3!important;color:var(--ink)!important;
+  }
+  & :is(input,textarea)::placeholder {color:#837a6e!important;}
+  & :is(input,textarea,select):focus {outline:2px solid #c87454;outline-offset:1px;}
+  & input[type=checkbox] {accent-color:var(--clay)!important;}
+  & :is(.hero,.docHero,.hoHero,.dpPreview,.plCanvas,.plVision,.dpHero) {
+    background:linear-gradient(110deg,#fffefa,#f8efe3)!important;border-color:#e8dac8!important;color:var(--ink)!important;
+  }
+  & :is(.hero,.docHero,.dpHero,.plVision)::before, & :is(.hero,.docHero,.dpHero,.plVision)::after {display:none;}
+  & :is(.glass,.hero .glass,.adMode,.adPills button,.adDetails,.stPanel,.stNote,.stRoute,.stSteps,.plJob,.plPath>div,.plOptions label:not(:has(:checked)),.plSteps span,.plPresets button,.plHelp,.plSaved,.plInfo span,.dpTotals span,.dpPreview span,.guideState,.guideCallout,pre,code,kbd,.configCode>div,.inline-note,.dpReply,.dpPreview span,.dpDesktop,.plDelta,.plDiffRow,.dcTag,.dcStats>div,.dcCheck,.casePoint,.sheet,.tile,.box,.pick,.member,.item,.event,.progress,.tag,.tabs button:not(.sel)) {
+    background:var(--wash)!important;color:#4b463d!important;border-color:var(--border)!important;
+  }
+  & :is(.tag.teal,.teal,.good,.tag.green,.plSteps .past span,.plPath span,.adOpts .chosen,.dpReply,.plSaved) {color:#176453!important;background:var(--mint)!important;border-color:#bbd8ce!important;}
+  & :is(.plSteps li,.plBar span,.plPairLine span,.adBar,.adTitle,.adSheet,.adFields,.adGreeting,.plJob span,.plPath>div,.adPills,.dpRecords,.plPairLine,.plPhase,output,.dpProgress details,#dpReportPath,#dpWait,#dpResult) {color:var(--muted)!important;}
+  & :is(.plInfo,.plPairLine,.adBubble,.adDetails,.plJob,.stPanel,.stSteps,.event,.cap,.row,.group,.plDiffRow,.configCode,.casePoint,td,th,details,hr) {border-color:var(--border)!important;}
+  & :is(.alert:not(:empty),#plError:not(:empty),#adError:not(:empty),.adCaution,.danger,.warn,.plWarning,.tag.amber,#dpRecError:not(:empty)) {color:#922d1c!important;background:#ffeadd!important;}
+  & :is(.artBox,.artBox button,.artBox small,.artBox span) {color:#e1eafc!important;}
+  & .artBox button:hover {background:#354575!important;}
+}
+
+.dpBar {display:grid;grid-template-columns:minmax(84px,1fr) minmax(40px,2fr) auto;align-items:center;gap:10px;}
+.dpBar progress {width:100%;min-width:0;accent-color:var(--accent);}
+.dpRecords .card {min-width:0;}
+.dpRecords small {line-height:1.7;}
+.dpRecords h3 {margin:16px 0 4px;}
+
+
+.dpSteward {display:flex;flex-wrap:wrap;gap:14px;align-items:end;}
+.dpSteward label {display:grid;min-width:0;flex:1 1 190px;gap:6px;}
+.dpSteward select {max-width:100%;text-overflow:ellipsis;}
+
+
+.dpModel .dpSpeech label {display:flex;flex-direction:row;align-items:center;gap:10px;}
+.dpModel .dpSpeech input[type=checkbox] {width:16px;flex:none;margin:0;}
+.plReference {overflow-wrap:anywhere;}
+.dpProposal {border-top:1px solid var(--border);padding:12px 0;display:grid;gap:8px;}
+#dpVoiceStatus:empty,#dpPending:empty {display:none;}
+
+
+html[data-theme=light] {
+  & :is(.stategrid button,.handoffs,.tmScope,.tmSection,.tmSkill,.cpSide,.dpTrace,.wfHero,.wfRail,.wfPanel,.wfField,.dcCard,.dcWarn,.dcIdent,.rcHero,.hoHero,.tmCard,.cpCard,.dcMain,.rcWindow,.rcRun,.rcStep,.wfStep,.rdCheck,.rdCard,.taskRow,.docPanel,.docFile,.hoPanel,.dpPanel,.libPanel,.tmGrid > *,.docBlock,.tmGroup,.wfBrief,.tmPanel,.dcScope,.rdRow) {
+    background:var(--card)!important; color:var(--ink)!important; border-color:var(--border)!important;
+  }
+  & :is(.configTabs button[aria-pressed=true],button[aria-pressed=true]:not(.artBox button),.tmSkill .chosen,.tmScope small,.tmSection small,.cpSide small,.cpSide p) {
+    background:var(--peach)!important;color:var(--clay)!important;border-color:#e9cabc!important;
+  }
+  & :is(.hero span,.docHero span,.setupText,.rcHero span,.cpDetails,.tmSkill p,.hoMeta span,.dpTrace span,.dpProgress p,.tmScope span,.wfField span,.tmSection span,.dpFolder output) {
+    color:var(--muted)!important; text-shadow:none!important;
+  }
+  & :is(.card,.hero) svg.icon:not(button svg) {color:var(--clay);}
+  & .dpRecords .dpTotals span {background:var(--wash)!important;}
+  & .dpProjectNav button.sel svg {color:var(--clay);}
+  & :is(.dcStats > *, .tmSkill p,.tmSection small,.tmSkill small) {background:var(--wash)!important;}
+  & .plCoach { margin-bottom:16px; }
+}
+.plCoach {margin-bottom:16px;}
+html[data-theme=light] :is(.wfKicker,.wfProgress,.wfAssignment,.tmKicker,.cpChip,.tmScope small,.hoMeta span,#hoRecipient,.dpTrace span) {
+  background:var(--wash)!important; color:var(--muted)!important;
+}
+.dpProgressGrid > .stack {min-width:0;}
+.dpProgressGrid .row {gap:8px;}
+

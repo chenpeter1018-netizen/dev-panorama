@@ -1,0 +1,496 @@
+#cp {
+  --cp-border: #2a354d;
+  color: #e9efff;
+  overflow-wrap: anywhere;
+}
+#cp .heading {
+  margin-bottom: 19px;
+}
+.cpLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(278px, 25vw, 336px);
+  align-items: start;
+  gap: 20px;
+}
+.cpMain,
+.cpCard,
+.cpIdent > div {
+  min-width: 0;
+}
+.cpRow,
+.cpIdent,
+.cpTabs,
+.cpSearch,
+.cpSide h2,
+.cpList,
+.cpLabels,
+.cpFoot,
+.cpWarning,
+.cpTabs button,
+.cpSearch label,
+.cpDots,
+.cpEmpty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cpRow {
+  justify-content: space-between;
+}
+.cpTabs {
+  gap: 24px;
+  border-bottom: 1px solid var(--cp-border);
+}
+.cpTabs button,
+.cpDetails,
+.cpToken,
+.cpSwitch {
+  border: 0;
+  cursor: pointer;
+  background: none;
+}
+.cpTabs button {
+  color: #9daec7;
+  padding: 11px 5px 14px;
+  gap: 8px;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  min-height: 42px;
+  font-size: 15px;
+}
+.cpTabs button:hover,
+.cpDetails:hover {
+  color: white;
+}
+#cp .cpTabs button[aria-pressed="true"] {
+  color: #b8bcff;
+  border-color: #9496ff;
+}
+#cp .cpTabs small {
+  font-size: 11px;
+  background: #263049;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: inherit;
+}
+#cp .cpSearch {
+  margin: 16px 0;
+}
+.cpSearch label {
+  color: #7786a5;
+  flex: 1;
+  min-width: 0;
+  padding: 0 0 0 13px;
+  border: 1px solid var(--cp-border);
+  border-radius: 10px;
+  background: #101727;
+}
+.cpSearch label:focus-within {
+  border-color: #9496ff;
+}
+#cpQuery {
+  background: none;
+  border: none;
+  padding: 0;
+  outline: 0;
+  width: 100%;
+  min-width: 0;
+  box-shadow: none;
+  height: 40px;
+}
+#cpFilter {
+  height: 42px;
+  max-width: 42%;
+  text-overflow: ellipsis;
+  min-width: 135px;
+}
+.cpCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.cpCard,
+.cpSide {
+  border: 1px solid var(--cp-border);
+  background: #151d2e;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.cpCard {
+  transition: border-color 0.16s;
+}
+.cpCard:hover {
+  border-color: #485877;
+}
+.cpCard.cpChosen {
+  background: linear-gradient(123deg, #202a47, #151f33);
+  border-color: #737fc1;
+}
+.cpIdent b {
+  font-size: 15px;
+  line-height: 1.45;
+  display: block;
+}
+#cp small {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #98a9c2;
+}
+.cpIdent small {
+  display: block;
+  margin-top: 3px;
+}
+.cpIcon {
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  flex: none;
+  border-radius: 12px;
+  color: #7fc8ff;
+  background: #163757;
+}
+.cpIcon.plan {
+  color: #bab2ff;
+  background: #342d58;
+}
+.cpIcon.design {
+  color: #ffaed7;
+  background: #462a46;
+}
+.cpIcon.review {
+  color: #62e6c2;
+  background: #113b3c;
+}
+.cpIcon.ship,
+.cpIcon.custom {
+  color: #ffcd92;
+  background: #46342b;
+}
+#cp .cpSwitch {
+  border-radius: 20px;
+  width: 36px;
+  height: 21px;
+  min-height: 0;
+  padding: 3px;
+  background: #38465e;
+  flex: none;
+  display: block;
+}
+.cpSwitch:before {
+  content: "";
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 100%;
+  background: #d4e0f2;
+}
+#cp .cpSwitch[aria-checked="true"] {
+  background: #8177ec;
+}
+.cpSwitch[aria-checked="true"]:before {
+  transform: translateX(15px);
+  background: white;
+}
+.cpBottom {
+  margin-top: auto;
+  min-height: 24px;
+}
+.cpCard p,
+.cpSide p,
+#cpDialog p {
+  color: #bdc9df;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.cpCard .cpVia {
+  margin-top: -6px;
+}
+.cpLabels,
+.cpList {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cpChip,
+.cpToken {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: #26334a;
+  color: #afbfda;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+.cpChip.yes,
+.cpYes {
+  color: #64e7c2;
+}
+.cpChip.yes {
+  background: #12393a;
+}
+.cpChip.accent {
+  color: #c0b8ff;
+  background: #322f55;
+}
+.cpChip.warn,
+.cpWarning {
+  color: #ffd39a;
+  background: #392f29;
+}
+#cp .cpDetails {
+  display: flex;
+  align-items: center;
+  flex: none;
+  flex-direction: row-reverse;
+  gap: 2px;
+  font-size: 13px;
+  color: #adbaff;
+  padding: 2px 0;
+  min-height: 0;
+}
+#cp .cpSide {
+  position: sticky;
+  top: 15px;
+  max-height: calc(100vh - 30px);
+  overflow: auto;
+  gap: 17px;
+  padding: 21px;
+  background:
+    radial-gradient(ellipse 130% 320px at 100% 0%, #272e55, transparent 77%),
+    #141d2e;
+}
+.cpSide h2 {
+  font-size: 16px;
+  margin: 0;
+}
+.cpMeter {
+  font-size: 13px;
+  color: #a3b1cc;
+}
+.cpMeter strong {
+  font-size: 36px;
+  color: white;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+.cpDots {
+  gap: 4px;
+  margin-top: 9px;
+}
+#cp .cpDots i {
+  width: auto;
+  height: 12px;
+  flex: 1;
+  border-radius: 2px;
+  background: #374561;
+}
+#cp .cpDots i.lit {
+  background: #9997ff;
+}
+.cpList {
+  margin-top: 6px;
+}
+#cp .cpToken {
+  flex-direction: row-reverse;
+  gap: 5px;
+  min-height: 0;
+  padding: 6px 8px;
+  background: #2a3556;
+  color: #d7dfff;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+.cpToken:hover {
+  outline: 1px solid #858af2;
+}
+.cpToken .icon {
+  opacity: 0.8;
+  width: 13px;
+}
+.cpWarning,
+.cpError:not(:empty),
+.cpAlert:not(:empty) {
+  padding: 11px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.cpError:not(:empty),
+.cpAlert:not(:empty) {
+  background: #462734;
+  color: #ffc7d7;
+}
+.cpError button,
+.cpAlert button {
+  margin-left: 8px;
+}
+.cpFoot {
+  margin-top: -6px;
+}
+.cpFoot .primary {
+  flex: 1;
+}
+.cpEmpty {
+  grid-column: 1/-1;
+  min-height: 135px;
+  justify-content: center;
+  color: #a7b9d7;
+}
+#cpDialog {
+  width: min(680px, 94vw);
+  max-width: 94vw;
+  max-height: 88vh;
+  overflow: auto;
+  background: #151e30;
+  border: 1px solid #344564;
+  border-radius: 18px;
+  color: inherit;
+  padding: 24px;
+}
+#cpDialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#cpDialog > * {
+  flex-shrink: 0;
+}
+#cpDialog h2,
+#cpDialog h3 {
+  margin: 0;
+  font-size: 16px;
+}
+#cpDialog .quiet {
+  flex: none;
+}
+#cpDialog a {
+  color: #b1beff;
+}
+#cpDialog code {
+  color: #a6efda;
+}
+#cpDialog input:not([type="checkbox"]),
+#cpDialog textarea,
+#cpDialog select {
+  width: 100%;
+}
+#cpDialog label {
+  margin-bottom: -6px;
+  color: #b6c4df;
+}
+#cpWorkflow:not([hidden]) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+}
+#cpWorkflow[hidden],
+.cpAlert:empty {
+  display: none;
+}
+.cpLog,
+.cpFacts {
+  padding: 14px;
+  background: #0f1727;
+  border: 1px solid #29354c;
+  border-radius: 12px;
+  display: grid;
+  gap: 9px;
+}
+.cpFacts {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  text-align: center;
+}
+.cpFacts b {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+}
+.cpLog button {
+  justify-self: start;
+}
+@media (max-width: 1240px) {
+  .cpCards {
+    grid-template-columns: 1fr;
+  }
+  .cpTabs {
+    gap: 12px;
+  }
+}
+.cpJump {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .cpJump {
+    display: flex;
+    justify-content: flex-end;
+    position: sticky;
+    top: 8px;
+    z-index: 1;
+    margin-bottom: 12px;
+  }
+  .cpJump button {
+    box-shadow: 0 3px 15px #0004;
+  }
+  .cpLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #cp .cpSide {
+    position: static;
+    max-height: none;
+  }
+  .cpCards {
+    grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr));
+  }
+}
+@media (max-width: 630px) {
+  .cpTabs {
+    gap: 3px;
+    justify-content: space-between;
+  }
+  .cpTabs button {
+    padding-inline: 2px;
+    font-size: 14px;
+    gap: 4px;
+  }
+  .cpTabs .icon {
+    display: none;
+  }
+  #cpFilter {
+    min-width: 90px;
+    max-width: 35%;
+    font-size: 12px;
+  }
+  #cpQuery {
+    font-size: 13px;
+  }
+  .cpCard {
+    padding: 15px;
+  }
+  .cpFacts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #cpDialog {
+    padding: 15px;
+  }
+  .cpIdent b {
+    font-size: 14px;
+  }
+  .cpRow {
+    gap: 7px;
+  }
+  .cpIcon {
+    width: 35px;
+    height: 35px;
+  }
+  .cpSide h2 {
+    font-size: 15px;
+  }
+}

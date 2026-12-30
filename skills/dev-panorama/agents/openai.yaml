@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dev Panorama"
+  short_description: "Resume a local project and record a safe task handoff"
+  default_prompt: "Use $dev-panorama to check my local task and report who can take it over."

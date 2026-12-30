@@ -1,0 +1,52 @@
+{
+  "fixture": "booking",
+  "result": "review",
+  "events": 17,
+  "scope": "src",
+  "marker": "review-35d58d76",
+  "stages": [
+    {
+      "platform": "Codex",
+      "role": "Author",
+      "session": "S-5696893c5871",
+      "run": "R-2080fa28c29d",
+      "previous": null,
+      "point": "C-204090965412",
+      "utc": "2026-12-24T18:38:58+00:00",
+      "fingerprint": "1b5bfbf65133"
+    },
+    {
+      "platform": "DeepSeek Harness",
+      "role": "Translator",
+      "session": "S-841a58750f07",
+      "run": "R-6210d3f7ca0a",
+      "previous": "R-2080fa28c29d",
+      "point": "C-9f7d51d3c234",
+      "utc": "2026-12-24T18:39:37+00:00",
+      "fingerprint": "ff63082c241a"
+    },
+    {
+      "platform": "Codex",
+      "role": "Reviewer",
+      "session": "S-0dfac2cb1c8b",
+      "run": "R-43006c4c96ce",
+      "previous": "R-6210d3f7ca0a",
+      "point": "C-1476dbdbf015",
+      "utc": "2026-12-24T18:41:38+00:00",
+      "fingerprint": "ff63082c241a"
+    }
+  ],
+  "verified": [
+    "localized_entries",
+    "marker",
+    "original_draft",
+    "original_zh",
+    "stable_head",
+    "old_run_denied",
+    "idempotent_replay"
+  ],
+  "versions": {
+    "dsh": "0.3.0-rc.2",
+    "codex": "0.146.0"
+  }
+}

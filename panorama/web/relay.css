@@ -1,0 +1,364 @@
+#rl {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+#rl h1,
+#rl h2,
+#rl p {
+  margin: 0;
+}
+#rl h2 {
+  font-size: 17px;
+  line-height: 1.45;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#rl h2 svg {
+  color: var(--accent);
+}
+#rl p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #a7b5cf;
+}
+#rl .rlTop p {
+  margin-top: 5px;
+}
+#rl .rlLine,
+#rl .rlActions,
+#rl .rlFlags,
+#rl .rlLine > span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#rl .rlLine {
+  justify-content: space-between;
+}
+#rl .rlChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 7px;
+  background: #ffffff0d;
+  padding: 5px 10px;
+  line-height: 1.45;
+  color: #d5dafa;
+  font-size: 13px;
+}
+#rl .rlOk {
+  color: #77e1c6;
+  background: #2bc29a12;
+}
+#rl .rlWarn {
+  color: #ffd285;
+  background: #daa45512;
+}
+#rl .rlPlain {
+  background: none;
+  color: #b4c2db;
+  padding: 3px;
+}
+#rl .rlRoute {
+  border: 1px solid #364772;
+  background:
+    radial-gradient(ellipse 47% 150% at 100% 100%, #0d665d45, transparent),
+    radial-gradient(ellipse 72% 180% at 0% 0%, #4847af55, transparent),
+    linear-gradient(#9daaff0a 1px, transparent 1px) 0 0/28px 28px,
+    linear-gradient(90deg, #9daaff0a 1px, transparent 1px) 0 0/28px 28px,
+    #111a30;
+  border-radius: 18px;
+  padding: clamp(16px, 2vw, 29px);
+  padding-top: 18px;
+}
+#rl .rlRoute > .rlLine {
+  color: #dce4ff;
+  font-weight: 550;
+  margin-bottom: 18px;
+}
+#rl .rlSteps,
+#rl .rlFields,
+#rl .rlCols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(25px, 3vw, 55px);
+}
+#rl .rlStep {
+  --tone: #aeaaff;
+  --light: #8675ff;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+  background:
+    radial-gradient(
+      ellipse at top left,
+      color-mix(in srgb, var(--light) 20%, transparent),
+      transparent 95%
+    ),
+    #12192be6;
+  padding: 19px 21px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+}
+#rl .rlStep:nth-child(2) {
+  --tone: #87d7ff;
+  --light: #4a9cff;
+}
+#rl .rlStep:nth-child(3) {
+  --tone: #6de7c8;
+  --light: #22dcbc;
+}
+#rl .rlStep.rlCurrent {
+  border-color: var(--tone);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--light) 25%, transparent);
+}
+#rl .rlStep + .rlStep:before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: clamp(26px, 3vw, 56px);
+  height: 2px;
+  background: linear-gradient(90deg, #b6b8ff66, var(--tone));
+}
+#rl .rlStep + .rlStep:after {
+  content: "";
+  position: absolute;
+  right: calc(100% + 6px);
+  top: calc(50% - 3px);
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: solid var(--tone);
+  border-width: 2px 2px 0 0;
+}
+#rl .rlGlyph {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--light) 18%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 23%, transparent);
+}
+#rl .rlStep .rlLine b {
+  color: var(--tone);
+  font-size: 17px;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+#rl .rlStep h2 {
+  font-size: clamp(18px, 1.45vw, 24px);
+  letter-spacing: -0.3px;
+  margin: 10px 0 2px;
+}
+#rl .rlStep strong {
+  font-weight: 400;
+  color: #c4cfe6;
+  padding-bottom: 19px;
+}
+#rl .rlExample {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-wrap: wrap;
+  color: var(--tone);
+  border-top: 1px solid #ffffff1a;
+  padding-top: 12px;
+  margin-top: auto;
+}
+#rl .rlExample span {
+  color: #acb6cb;
+}
+#rl .rlCols {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 18px;
+}
+#rl .rlPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(18px, 1.9vw, 28px);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+#rl .rlFields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#rl label {
+  display: grid;
+  gap: 7px;
+  color: #c3cde1;
+  font-size: 13px;
+  font-weight: 500;
+}
+#rl select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  color: white;
+  font-size: 14px;
+  background-color: #101624;
+  border: 1px solid #344059;
+  padding: 10px;
+  border-radius: 9px;
+}
+#rl #rlCases {
+  width: auto;
+}
+#rl .rlWhy {
+  display: flex;
+  gap: 12px;
+}
+#rl .rlWhy svg {
+  margin-top: 3px;
+  color: var(--green);
+  flex-shrink: 0;
+}
+#rl .rlWhy p {
+  margin-top: 4px;
+}
+#rl .rlFoot {
+  padding: 0 6px;
+  color: var(--dim);
+  font-size: 13px;
+}
+#rl .rlFoot button {
+  color: #b1bbde;
+}
+#rl .rlPath {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  background: #0c1321;
+  gap: 10px;
+  border-radius: 10px;
+}
+#rl code {
+  flex: 1 1 200px;
+  color: #b0c9ff;
+  font-size: 13px;
+  word-break: break-all;
+  white-space: normal;
+}
+#rl details,
+#rl .rlWait {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  font-size: 13px;
+  color: #a7b5cf;
+}
+#rl summary {
+  color: #c9d5f8;
+  cursor: pointer;
+}
+#rl details[open] summary,
+#rl details p {
+  margin-bottom: 10px;
+}
+#rl pre {
+  overflow: auto;
+  white-space: pre-wrap;
+  color: #bdc8df;
+  max-height: 300px;
+  font:
+    13px/1.7 Consolas,
+    monospace;
+}
+#rlResult:empty {
+  display: none;
+}
+#rlResult {
+  color: var(--green);
+}
+#knowledgeHost[aria-busy="true"] #rl button {
+  cursor: progress;
+}
+@media (max-width: 1100px) {
+  #rl .rlStep {
+    padding: 16px;
+  }
+  #rl .rlFields {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 820px) {
+  #rl .rlCols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #rl .rlFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  #rl .rlSteps,
+  #rl .rlFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #rl .rlSteps {
+    gap: 20px;
+  }
+  #rl .rlStep {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 7px;
+    padding: 14px;
+  }
+  #rl .rlStep .rlLine {
+    grid-column: 2;
+    grid-row: 1/3;
+    flex-direction: row-reverse;
+    gap: 8px;
+  }
+  #rl .rlGlyph {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+  #rl .rlStep h2 {
+    margin: 0;
+    font-size: 16px;
+  }
+  #rl .rlStep strong {
+    padding: 0;
+  }
+  #rl .rlExample {
+    grid-column: 1/-1;
+    margin-top: 9px;
+    padding-top: 8px;
+    font-size: 13px;
+  }
+  #rl .rlStep + .rlStep:before {
+    width: 2px;
+    height: 20px;
+    top: -21px;
+    right: 50%;
+  }
+  #rl .rlStep + .rlStep:after {
+    top: -13px;
+    right: calc(50% - 3px);
+    transform: rotate(135deg);
+  }
+  #rl .rlChip {
+    font-size: 12px;
+  }
+  #rl .rlRoute {
+    padding: 13px;
+  }
+  #rl .rlTop {
+    align-items: start;
+  }
+  #rl .rlFoot {
+    padding: 0;
+  }
+}

@@ -1,0 +1,306 @@
+#hoCenter {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+  align-items: start;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+#hoCenter > *,
+#hoCenter .card,
+#hoCenter .stack,
+#hoCenter label,
+#hoCenter select {
+  min-width: 0;
+}
+#hoCenter .card {
+  padding: 19px 22px;
+}
+#hoCenter .card .cap {
+  flex-wrap: wrap;
+}
+#hoCenter .cap h2 {
+  font-size: 16px;
+}
+#hoCenter .cap .link {
+  font-size: 13px;
+}
+#hoCenter .hoHero {
+  padding: 18px 22px;
+}
+.hoHero h2 {
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.4;
+  margin: 14px 0 6px;
+  display: block;
+}
+#hoCenter p {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.78;
+  font-size: 14px;
+  color: #c6d5ed;
+}
+#hoCenter small {
+  color: #9db0cd;
+  font-size: 12px;
+  line-height: 1.65;
+}
+#hoCenter code {
+  font:
+    13px/1.7 Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  color: #aec7ef;
+}
+.hoHero > .row,
+.hoMeta,
+.hoFlow,
+.hoFlow span,
+.hoNumbers,
+.hoSource,
+.hoQueue,
+.hoGate,
+.hoChip {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.hoMeta,
+.hoFlow,
+.hoNumbers {
+  flex-wrap: wrap;
+}
+.hoMeta svg {
+  color: #a5bfff;
+}
+.hoFlow {
+  margin-top: 17px;
+  color: #88c3fa;
+  font-size: 13px;
+}
+.hoFlow span {
+  padding: 6px 11px;
+  border: 1px solid #54709a77;
+  border-radius: 9px;
+  background: #122240a1;
+  color: #c7dbfb;
+}
+.hoFlow #hoRecipient {
+  color: #8be6ce;
+  border-color: #4fcbb061;
+  background: #13454885;
+}
+.hoSelect {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  font-size: 13px;
+  color: #b4c9ea;
+}
+#hoCenter select {
+  font: inherit;
+  color: #e3ebff;
+  border: 1px solid #35496e;
+  background: #101a31;
+  border-radius: 8px;
+  padding: 8px 10px;
+  width: 100%;
+  max-width: 100%;
+}
+#hoCenter .hoSelect select {
+  width: auto;
+  max-width: min(215px, 50vw);
+  font-size: 13px;
+}
+#hoCenter .hoPanel {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  position: sticky;
+  top: 80px;
+  max-height: calc(100vh - 102px);
+  overflow: auto;
+}
+.hoForm {
+  gap: 13px;
+}
+.hoBody {
+  grid-column: 1;
+}
+.hoForm label {
+  color: #bdd0f0;
+  font-size: 13px;
+}
+.hoGate,
+.hoFact {
+  padding: 11px 14px;
+  background: #192740;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #bbd3f8;
+}
+.hoGate {
+  align-items: start;
+}
+.hoGate svg {
+  margin-top: 3px;
+  flex: none;
+}
+.hoGate.warn,
+.hoFact.hoWarn {
+  background: #49352677;
+  color: #ffdc9f;
+}
+#hoCenter .hoWarn small {
+  color: #ffd491;
+}
+.hoNext {
+  background: #14383b88;
+}
+#hoCenter .hoNext small,
+.hoGate svg,
+#hoStatus {
+  color: #77dbc7;
+}
+.hoGate.warn svg {
+  color: #ffd18a;
+}
+.hoPoint {
+  padding: 8px 0;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.hoPoint .hoFact {
+  width: 100%;
+}
+.hoInterval {
+  display: grid;
+  gap: 10px;
+  border-block: 1px solid var(--border);
+  padding: 13px 0;
+  margin: 6px 0;
+  font-size: 13px;
+  color: #b9c9e8;
+}
+.hoInterval .row {
+  gap: 6px;
+}
+#hoIncludeBox:not([hidden]) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+}
+#hoInclude {
+  width: 16px;
+  height: 16px;
+  accent-color: #9287ed;
+  flex: none;
+}
+#hoStatus {
+  font-size: 13px;
+  line-height: 1.6;
+}
+#hoStatus:empty {
+  display: none;
+}
+#hoCopy {
+  justify-content: center;
+  padding: 12px;
+}
+#hoCenter summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: #bccdf3;
+  padding: 4px 0;
+}
+#hoPrompt {
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 305px;
+  overflow: auto;
+  margin: 9px 0 0;
+}
+#hoCenter button.hoSource,
+#hoCenter button.hoQueue {
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  justify-content: start;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  color: #bfceef;
+  padding: 12px 3px;
+  font-size: 13px;
+}
+#hoCenter button.hoSource:hover,
+#hoCenter button.hoQueue:hover {
+  background: #192a48;
+}
+#hoCenter .hoSource span,
+#hoCenter .hoQueue > span:not(.tag) {
+  min-width: 0;
+  flex: 1;
+}
+.hoSource small,
+.hoTests code {
+  display: block;
+  margin-top: 4px;
+}
+.hoTests {
+  margin-top: 13px;
+}
+.hoSource svg,
+.hoQueue svg {
+  color: #a9b2ff;
+  flex: none;
+}
+@media (max-width: 1120px) {
+  #hoCenter {
+    grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  }
+  #hoCenter .card,
+  #hoCenter .hoHero {
+    padding: 16px;
+  }
+}
+@media (max-width: 790px) {
+  #hoCenter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #hoCenter .hoPanel {
+    grid-area: auto;
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .hoHero h2 {
+    font-size: 19px;
+  }
+  .hoFlow {
+    gap: 6px;
+  }
+  .hoFlow span {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  #hoCenter .hoForm {
+    gap: 10px;
+  }
+  #hoCenter .hoSelect select {
+    max-width: 56vw;
+  }
+  #hoCenter .hoMeta {
+    gap: 6px;
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "architecture": {
+    "zh": {
+      "displayName": "托特控制台 · Thoth Console",
+      "about": "让每一个项目都拥有完整的记忆、清晰的地图、持续的计划，以及随时可以接手的 AI 开发团队。D28 是本机开发预览，项目数据保存在用户电脑上。",
+      "entry": {
+        "START-HERE.html": "双击体验光屿预约，示例状态只保留在当前页面。",
+        "panorama/desktop.py": "Windows 桌面启动。校验程序清单与本机目录，复用同一工作台或启动服务，托盘退出时关闭。",
+        "panorama/edition.py": "区分桌面和源码运行环境，选择数据路径、端口与项目入口。",
+        "panorama/launch.py": "跨平台启动器，检查 Python、SQLite 和应用文件，启动本机服务。",
+        "panorama/backup.py": "逐条校验备份，将项目恢复到独立副本，保留历史并清除执行授权。",
+        "panorama/storage.py": "本机数据入口。核对快捷方式，从系统选择器读取旧目录或备份，预览后再确认。",
+        "panorama/__main__.py": "CLI 入口。选择数据目录和项目，分发项目命令、HTTP 服务与 MCP 请求。",
+        "panorama/server.py": "本机 HTTP 服务。校验来源和请求令牌，向浏览器提供页面和项目接口。",
+        "panorama/web/app.js": "浏览器工作台。负责项目与页面导航、任务操作和界面语言。",
+        "panorama/store.py": "项目目录、任务状态、会话身份、检查点和追加式事件记录。",
+        "panorama/bridge.py": "从项目目录进入已安装的应用，支持 CLI 和 MCP 标准输入输出。",
+        "panorama/architecture.py": "在不运行项目代码的情况下识别语言、入口和技术证据。",
+        "index.html": "旧版静态中文案例，使用浏览器本地存储。",
+        "site/index.html": "官网草稿，独立于本机工作台。"
+      },
+      "flow": [
+        "task_report.py 在同一事务内读取单项正式任务的执行回执，区分认领、原会话继续、接手、退回与本机用户验收。仅导出脱敏报告。",
+        "relay_report.py 只读核对单个隔离案例，按固定字段生成中英文协作验证报告，区分记账、跨平台认领和核实的交接。复制与下载前重新读取。静态示例独立于用户案例。",
+        "relay.py 管理独立的预约按钮案例。用户逐次授权，两个工具的三个会话接力。核对规则、摘要、交接标记与文件快照，最后由用户复核。平台由会话自报。",
+        "readiness.py 核对接手项目、具体会话、规则、授权、工作区、交接检查点与执行记录。接手中心复制前重新检查。选择会话仅供比对，目标会话还要核实身份和任务简报。",
+        "workflow.py 将用户确认的步骤与任务关联。只安排当前一步，固定分工、输入、交付物、检查和交接条件。进度取自任务状态，支持暂停、退回、换工具接手和负责人手动验收。",
+        "team.py 结合任务状态、标题和原始验收条件选择分工。默认读取最近的版本快照或架构缓存，主动重新识别才扫描当前源码。按所选工具核对技能证据，提供替代做法。网页仅在确认保存后更新项目配置。",
+        "catalog.py 按已确认的方案推荐岗位和技能。capabilities.py 在项目事件中保存配置、安装登记和逐条复核结果，读取项目内 Skill 文件头。CLI 与 MCP 的使用报告绑定执行者和配置版本。网页只展示和管理这些记录，不运行外部插件。",
+        "drafts.py 在本机目录库中按工作区与模式隔离策划快照。studio.js 引导目标、路线和验收讨论，比较草稿，生成单一方法的续谈提示词。方案版本过期后禁止恢复，草稿不会自动进入项目台账。",
+        "项目管家通过 progress.py 读取用户所选项目的任务、摘要和文件变化。模型只返回文本。steward.py 只解析记录建议，用户确认后才写台账。报告保存到全景台自己的 reports 目录。",
+        "records.py 保存手工开发支出和模块文档副本，原文件保持只读。metrics.py 汇总项目活跃日、代码行数、实际模型与已上报的 Token。",
+        "advisor.py 根据用户回答和选中的摘录生成草稿。用户可预览提示词、导入模型建议，或确认后调用本机模型。visuals.js 从方案绘制界面示意和建议拓扑。确认前不写入项目或任务。",
+        "revisions.py 支持补录和修订。保存时校验原方案版本和项目修订号。方案历史、项目理念、每项新增排队任务与事件在同一事务提交，旧任务保持原验收条件。自动同步仅更新可安全写入的受管文档。",
+        "planning.py 根据想法、交付目标和首版能力在本机生成建议。确认后在同一事务中创建新项目、立项方案和选中的排队任务。网页建档必须先选目录并启用。任务执行另行授权。",
+        "浏览器访问 127.0.0.1 上的 HTTP 服务。server.py 提供本地页面，app.js 根据项目标识读取状态，并按需加载源码地图、知识库、文档和健康检查。",
+        "网页、CLI 和 MCP 共用项目存储。用户授权任务和目录，Agent 认领执行。写入时核对会话、版本与请求编号，防止覆盖并发更新和重复执行。",
+        "切换工具时，原会话记录检查结果、下一步和 Git 工作区快照。新会话核对检查点、授权与文件变化，交接后才能继续写入。",
+        "默认数据目录为 .panorama/local。项目清单与各项目的 SQLite 数据库分开存储。会话凭据、源代码索引缓存与知识库副本留在本机，公开文档不包含这些内容。",
+        "客户端钩子仅记录收到的开始和结束事件。工作摘要由执行者提供。接入健康页分别展示配置、事件和待补记记录。",
+        "receipts.py 按会话和执行编号归并上下文回执、授权与摘要。交接自检在独立的临时 Git 项目中进行，不调用模型。",
+        "handoff.py 汇总规则、进度、版本变化与可用的源码入口。浏览器和 CLI 只读查询。项目级 MCP 可单独启用记忆读取。",
+        "versions.py 在本机按项目保存版本摘要，按文件内容和架构证据比较变化，通过修订号关联当次任务与检查点。",
+        "architecture.py 读取允许的文件，documents.py 生成架构文档与 README。启用自动同步后，刷新源码索引或运行 finish 会更新未被手改的生成段。",
+        "根目录静态案例与 site 目录中的官网草稿独立运行。当前本机核心不依赖云端数据库、会员系统或支付服务。"
+      ],
+      "run": ["完整解压后双击 START-HERE.html 即可离线体验，无需安装 Python。","Windows x64 桌面包完整解压后双击 Dev Panorama.exe，自带运行环境。托盘右键可创建快捷方式、检查启动环境或退出。请使用 http://127.0.0.1:19453/。","源码版需要 Python 3.12 或更高版本。Windows 双击 start-D28.cmd，macOS / Linux 在解压目录运行 sh start-D28.sh。","源码版打开 http://127.0.0.1:19452/，从一句话立项或选择已有项目目录。打开「AI 项目策划师」进行深度策划，保存并比较草稿、跨工具续谈，预览并导出界面和架构图。进入「立项与方案」补录或修订方案，核对差异、增量任务与验收条件。在任务详情点「推荐团队」或进入「AI 能力中心」，按任务和工具选择分工，复核调用记录。在「开发工作流」确认步骤，关联当前待办或加入队列。进入「执行回执」查看记账和交接证据，在「AI 接手中心」选择任务、接手工具与会话，查看接手体检和下一步，进入「版本演进」保存基线和比较变化，进入「架构文档」查看 README 和技术依据，进入「接入健康」查看工具事件。","无需已有项目。在「AI 接力验证」选择两款工具，用隔离案例练习跨工具接手。在「查看验证报告」预览和下载脱敏 Markdown 或 JSON。在任务详情中打开「协作报告」追溯正式任务的交接和验收。","在「数据与升级」备份项目、查看旧版数据或恢复副本。备份含知识库原件，请在 Git 之外单独保存，并另行保管源码。详见 D28.md。"],
+      "verify": ["在应用目录运行 python -B -m unittest discover -s tests。","安装 Playwright 和 Chrome 后可运行 python -B tests/browser_smoke.py 复核交互。","在已启用的项目根目录运行 python -B .panorama/project.py doctor，核对实际送达的事件。"]
+    },
+    "en": {
+      "displayName": "Thoth Console",
+      "about": "Thoth Console keeps project history, source navigation and plans together so another AI tool can pick up the work. D28 is a local development preview. Project data stays on your machine.",
+      "entry": {
+        "START-HERE.html": "Interactive Luma Booking tour with temporary in-page state.",
+        "panorama/desktop.py": "Check application files and local data before starting the Windows service, then stop on tray exit.",
+        "panorama/edition.py": "Select data paths, ports and project commands by runtime.",
+        "panorama/launch.py": "Check Python, SQLite and app files before serving the local dashboard.",
+        "panorama/backup.py": "Validate records and restore a detached project with history and no active grants.",
+        "panorama/storage.py": "Inspect local launchers and use native file selection for backup and migration previews.",
+        "panorama/__main__.py": "CLI dispatch for project commands, HTTP and MCP.",
+        "panorama/server.py": "Loopback HTTP adapter with origin and request token checks.",
+        "panorama/web/app.js": "Browser workspace, navigation, task actions and language selection.",
+        "panorama/store.py": "Project catalog, task state, agent identity, checkpoints and append-only activity.",
+        "panorama/bridge.py": "Local entry point for CLI and MCP over standard input and output.",
+        "panorama/architecture.py": "Static language, entry point and technology detection.",
+        "index.html": "Earlier Chinese demo using browser storage.",
+        "site/index.html": "Standalone landing page draft."
+      },
+      "flow": [
+        "task_report.py reads one project task in a single transaction. It distinguishes claims, resumptions, handoffs, returns and owner decisions. Only the redacted report is exported.",
+        "relay_report.py projects a single case onto a fixed, localized schema. Logs, cross-platform claims and verified handoffs are counted separately. Reports refresh before export. Examples use independent fixtures.",
+        "relay.py isolates a booking button sample. The user grants each session separately. Three sessions report their platforms. Rule acknowledgments, summaries, markers and file snapshots provide evidence for human review.",
+        "readiness.py checks project, session, rules, grant, workspace, checkpoint and receipts. Handoff rechecks before copying. Selecting a record cannot authenticate a client or grant work.",
+        "workflow.py links the current confirmed stage to one task. It freezes the role, inputs, output, checks and handoff criteria. Task status drives progress, including pauses, requested changes, tool switches and owner review.",
+        "team.py suggests duties from the task status, title and original criterion. It reads the latest saved milestone or architecture cache. Only an explicit rescan inspects current source. It separates client evidence and suggests manual alternatives. Project preferences change only on explicit save.",
+        "catalog.py recommends roles and skills from the approved plan. capabilities.py reads project Skill headers and records preferences, installation reports and owner reviews as project events. CLI and MCP usage reports identify the worker and selection revision. The dashboard never executes external plugins.",
+        "drafts.py stores local snapshots by workspace and mode. studio.js guides scope decisions, compares drafts and previews a single-method continuation prompt. Stale drafts are view-only and never enter project records automatically.",
+        "progress.py answers questions from read-only snapshots. steward.py suggests records for individual user confirmation. Reports go to reports in the application data directory.",
+        "records.py stores expenses and versioned copies of module notes. metrics.py measures active days, source size and reported usage by platform and actual model.",
+        "advisor.py builds a draft from answers and selected excerpts. Review the prompt, import suggestions or explicitly send it to a local model. visuals.js renders screens and a proposed topology. The planner never creates projects or tasks on its own.",
+        "revisions.py previews changes and checks both the plan version and project revision. Saving appends a snapshot and queued tasks, records events and updates the vision atomically. Earlier tasks retain their criteria. Managed documents sync separately where safe.",
+        "planning.py generates suggestions locally. Confirmation saves a new project, plan and selected queued tasks in one transaction. Web creation requires a selected folder. Execution grants remain separate.",
+        "receipts.py links grants, context receipts and summaries by session and run. The handoff check uses a temporary Git project without calling a model.",
+        "The browser connects to the HTTP adapter on 127.0.0.1. The app reads the selected project and loads source maps, documents, health checks and library views on demand.",
+        "Web, CLI and MCP use the same project store. Owners grant a task and scope. Agents claim a run. Writes check the actor, revision and request identifier.",
+        "Handoffs record checks, the next action and a Git snapshot. The incoming session verifies the checkpoint, grant and working tree before taking over.",
+        "The default .panorama/local directory contains a catalog and separate SQLite databases per project. Session credentials, private source caches and document copies stay local and are excluded from generated documents.",
+        "Client hooks record delivered start and stop events. The worker supplies a summary. Client health distinguishes configuration, delivery and unresolved reminders.",
+        "handoff.py compiles a read-only brief from project rules, work reports, version changes and indexed code. Project MCP connections can opt into memory access.",
+        "versions.py stores local milestones, compares source digests and architecture evidence, and links relevant activity and checks by revision.",
+        "architecture.py inspects eligible files. documents.py refreshes unchanged managed blocks on source indexing or finish when automatic sync is enabled.",
+        "The root demo and the site drafts run separately. The local core has no dependency on hosted databases, memberships or payment services."
+      ],
+      "run": ["Extract all files and open START-HERE.html for the offline tour. No Python required for the tour.","On Windows x64, extract the desktop ZIP and open Dev Panorama.exe. The runtime is included. Use http://127.0.0.1:19453/ and right-click the tray icon for shortcuts, diagnostics or quit.","For the source edition use Python 3.12 or later. On Windows run start-D28.cmd. On macOS or Linux run sh start-D28.sh from the extracted folder.","For source builds open http://127.0.0.1:19452/ and start with an idea or a project folder. In AI planner, compare drafts, continue in another tool and export previews. Review tasks and acceptance criteria in Project plan. Use Suggest team in task details or open AI capabilities to choose roles and skills and verify usage.","In Development workflow, confirm the stages and link or queue the current task. Check progress in Receipts. Select a task, client and session in AI handoff to check readiness. See Versions for changes, Architecture for technical evidence, and Client health for activity.","Open AI relay lab with or without a project. Pick two tools and practice a handoff in an isolated case. Open View report to preview and export redacted Markdown or JSON. Open Task report in task details to trace handoffs and review decisions.","Open Data & upgrades to back up projects, inspect previous installations or restore a copy. Keep private backups outside Git and save your source separately. See D28.md."],
+      "verify": ["Run python -B -m unittest discover -s tests in the app directory.","With Playwright and Chrome installed, run python -B tests/browser_smoke.py.","In an enabled project, run python -B .panorama/project.py doctor to check delivered events."]
+    }
+  },
+  "modules": [
+    {
+      "id":"steward","name":"项目管家 / 对话项目","en":"Project steward",
+      "keywords":["项目管家","项目问答","对话项目","帮我记","客户报告","project steward","project chat"],
+      "files":["panorama/progress.py","panorama/steward.py","panorama/web/progress.js","panorama/web/keeper.js","panorama/web/models.js","panorama/web/theme.css","tests/test_d28.py","tests/check_d28.py"],
+      "focus":"handle"
+    },
+    {
+      "id":"metrics","name":"项目大数据","en":"Project analytics",
+      "keywords":["项目大数据","代码行数","Token 用量","project analytics"],
+      "files":["panorama/metrics.py","panorama/web/metrics.js","tests/test_d28.py"],
+      "focus":"overview"
+    },
+    {
+      "id":"records","name":"模块资料库 / 开发成本","en":"Module library and costs",
+      "keywords":["模块资料库","开发成本","成本记账","development costs","module library"],
+      "files":["panorama/records.py","panorama/web/records.js","tests/test_d28.py"],
+      "focus":"handle"
+    },
+    {
+      "id":"desktop","name":"Windows 桌面版 / 免安装","en":"Windows desktop",
+      "keywords":["检查更新","GitHub Releases","桌面版","免安装","桌面启动","Windows 桌面版","Windows desktop","desktop launcher","portable"],
+      "files":["panorama/desktop.py","panorama/edition.py","tools/Desktop.cs","tools/pack_windows.py","tools/Update.cs","panorama/updates.py","tests/test_updates.py","tests/test_d27.py","tools/check_windows.py"],
+      "focus":"dispatch"
+    },
+    {
+      "id":"backup","name":"项目备份 / 数据与升级","en":"Project backup",
+      "keywords":["数据与升级","项目备份","旧版迁移","恢复副本","project backup","data and upgrades","restore copy"],
+      "files":["panorama/backup.py","panorama/storage.py","panorama/web/data.js","panorama/web/data.css","tests/test_d26.py"],
+      "focus":"restore"
+    },
+    {
+      "id":"first-run","name":"首次启动 / 离线体验","en":"First run",
+      "keywords":["首次启动","启动器","首次使用","first run","launcher","first-run"],
+      "files":["panorama/launch.py","start-D28.cmd","start-D28.sh","tests/test_d25.py"],
+      "focus":"main"
+    },
+    {
+      "id":"sample-tour","name":"示例项目 / 光屿预约","en":"Sample project",
+      "keywords":["示例项目","光屿预约","离线示例","sample project","Luma Booking","sample-tour"],
+      "files":["panorama/web/tour.js","panorama/web/tour.css","START-HERE.html","tests/browser_smoke.py"],
+      "focus":"mount"
+    },
+    {
+      "id":"task-report","name":"任务协作报告 / 正式任务报告","en":"Task collaboration report",
+      "keywords":["任务协作报告","正式任务报告","task report","task-report","task collaboration report"],
+      "files":["panorama/task_report.py","panorama/web/task-report.js","panorama/web/task-report.css","tests/test_d24.py"],
+      "focus":"generate"
+    },
+    {
+      "id":"relay-report","name":"AI 协作验证报告 / 脱敏报告","en":"AI collaboration report",
+      "keywords":["AI 协作验证报告","验证报告","接力报告","脱敏报告","AI collaboration report","relay report","relay-report"],
+      "files":["panorama/relay_report.py","panorama/web/relay-report.js","panorama/web/relay-report.css","tests/test_d23.py"],
+      "focus":"generate"
+    },
+    {
+      "id":"relay","name":"AI 接力验证 / 接力验证向导","en":"AI relay lab",
+      "keywords":["AI 接力验证","接力验证","接力验证向导","AI relay lab","relay"],
+      "files":["panorama/relay.py","panorama/web/relay.js","panorama/web/relay.css","tests/test_d22.py"],
+      "focus":"evaluate"
+    },
+    {
+      "id":"readiness","name":"接手体检 / 跨工具接手检查","en":"Handoff checks",
+      "keywords":["接手体检","跨工具接手检查","接手前检查","handoff checks","handoff readiness","readiness"],
+      "files":["panorama/readiness.py","panorama/web/readiness.js","panorama/web/readiness.css","tests/test_d21.py"],
+      "focus":"readiness"
+    },
+    {
+      "id":"workflow","name":"开发工作流 / 步骤编排","en":"Development workflow",
+      "keywords":["开发工作流","工作流编排","流程步骤","development workflow","workflow"],
+      "files":["panorama/workflow.py","panorama/web/workflow.js","panorama/web/workflow.css","tests/test_d20.py"],
+      "focus":"current"
+    },
+    {
+      "id":"recommend","name":"AI 团队推荐 / 智能推荐","en":"AI team suggestions",
+      "keywords":["AI 团队推荐","团队推荐","智能推荐","精简团队","推荐团队","team suggestions","recommendations"],
+      "files":["panorama/team.py","panorama/web/recommend.js","panorama/web/recommend.css","panorama/web/capabilities.js","tests/test_d19.py"],
+      "focus":"team"
+    },
+    {
+      "id":"capabilities","name":"AI 能力中心 / 岗位库 / 技能库 / 插件中心","en":"AI capabilities / Roles / Skills / Plugins",
+      "keywords":["AI 能力中心","岗位库","技能库","插件中心","使用报告","插件冲突","AI capabilities","capabilities","skills","plugins"],
+      "files":["panorama/capabilities.py","panorama/catalog.py","panorama/web/capabilities.js","panorama/web/capabilities.css","tests/test_d18.py"],
+      "focus":"capabilities"
+    },
+    {
+      "id":"drafts","name":"策划记忆 / 草稿箱 / 深度策划","en":"Planning memory / Guided planning",
+      "keywords":["策划记忆","深度策划","草稿箱","跨工具续谈","方案比较","planning memory","guided planning","drafts"],
+      "files":["panorama/drafts.py","panorama/web/studio.js","panorama/web/advisor.js","panorama/web/advisor.css","tests/test_d17.py"],
+      "focus":"drafts"
+    },
+    {
+      "id":"advisor","name":"AI 项目策划师","en":"AI planner",
+      "keywords":["策划师","对话策划","模型建议","AI planner","advisor"],
+      "files":["panorama/advisor.py","panorama/web/advisor.js","panorama/web/advisor.css","panorama/web/visuals.js","tests/test_d16.py"],
+      "focus":"conversation"
+    },
+    {
+      "id":"revisions","name":"方案修订 / 需求演进","en":"Plan revisions",
+      "keywords":["方案修订","需求演进","补录方案","增量任务","plan revision","plan history","plan.revise"],
+      "files":["panorama/revisions.py","panorama/web/planning.js","panorama/web/planning.css","tests/test_d15.py"],
+      "focus":"preview"
+    },
+    {
+      "id":"planning","name":"立项与方案 / 项目策划","en":"Project planning",
+      "keywords":["项目策划","立项与方案","一句话立项","自定义交付","首版能力","custom delivery","planning","project planning"],
+      "files":["panorama/planning.py","panorama/web/planning.js","panorama/web/planning.css","tests/test_d14.py"],
+      "focus":"proposal"
+    },
+    {
+      "id":"receipts","name":"执行回执","en":"Execution receipts",
+      "keywords":["执行回执","上下文回执","交接自检","记账回执","receipts","rehearsal","context.ack"],
+      "files":["panorama/receipts.py","panorama/rehearsal.py","panorama/web/receipts.js","panorama/web/receipts.css","tests/test_d13.py"],
+      "focus":"receipts"
+    },
+    {
+      "id":"takeover","name":"AI 接手中心","en":"AI handoff center",
+      "keywords":["接手中心","项目记忆","换工具","接手提示词","takeover","handoff center"],
+      "files":["panorama/handoff.py","panorama/guide.py","panorama/web/handoff.js","panorama/web/handoff.css","panorama/web/guide.js","tests/test_d12.py"],
+      "focus":"handoff"
+    },
+    {
+      "id":"versions","name":"版本演进与对比","en":"Version history and comparison",
+      "keywords":["版本演进","时间轴","版本对比","变更","milestone","timeline","versions"],
+      "files":["panorama/versions.py","panorama/web/versions.js","panorama/web/versions.css","tests/test_d11.py"],
+      "focus":"versions"
+    },
+    {
+      "id":"documentation","name":"架构文档与 README","en":"Architecture and README",
+      "keywords":["架构文档","技术栈","README","数据库","architecture","documents"],
+      "files":["panorama/architecture.py","panorama/documents.py","panorama/web/project.js","tests/test_d10.py"],
+      "focus":"documents"
+    },
+    {
+      "id":"health","name":"接入与运行健康","en":"Client health",
+      "keywords":["健康","工具接入","自动记账","doctor","client health"],
+      "files":["panorama/doctor.py","panorama/hooks.py","panorama/web/project.js","tests/test_d10.py"],
+      "focus":"doctor"
+    },
+    {
+      "id": "handoff", "name": "任务与交接", "en": "Task handoff",
+      "keywords": ["交接","接手","验收","排队","认领","handoff","claim","task queue"],
+      "files": ["panorama/__main__.py","panorama/store.py","panorama/workspace.py","tests/test_core.py"],
+      "focus": "handoff_brief"
+    },
+    {
+      "id": "onboarding", "name": "启用与自动记账", "en": "Activation and turn tracking",
+      "keywords": ["开工","自动","项目规则","快捷方式","启动","enable","hooks","guide"],
+      "files": ["panorama/enable.py","panorama/hooks.py","panorama/session.py","panorama/guide.py","panorama/web/guide.js","tests/test_d09.py"],
+      "focus": "enable"
+    },
+    {
+      "id": "library", "name": "项目知识库与图谱", "en": "Project library and graph",
+      "keywords": ["文档","知识库","图谱","资料","library","knowledge"],
+      "files": ["panorama/knowledge.py","panorama/pdf_text.py","panorama/web/library.js","panorama/web/relations.js","tests/test_d09.py"],
+      "focus": "library"
+    },
+    {
+      "id": "map", "name": "源码地图", "en": "Source map",
+      "keywords": ["源码","索引","地图","拓扑","source map","indexing","dependencies"],
+      "files": ["panorama/web/source.js","panorama/server.py","panorama/source_map.py","panorama/source_scan.py","panorama/web/source.css","tests/test_d08.py"],
+      "focus": "locate"
+    },
+    {
+      "id": "mcp", "name": "工具接入", "en": "Tool integration",
+      "keywords": ["接入","工具配置","MCP","自检","stdio"],
+      "files": ["panorama/bridge.py","panorama/mcp.py","panorama/connect.py","tests/test_d07.py"],
+      "focus": "Tools.call"
+    },
+    {
+      "id": "web", "name": "本机工作台", "en": "Dashboard",
+      "keywords": ["工作台","界面","全景页","dashboard","网页"],
+      "files": ["panorama/web/index.html","panorama/web/app.js","panorama/web/local.css","panorama/server.py","tests/browser_smoke.py"],
+      "focus": "render"
+    },
+    {
+      "id": "turns", "name": "对话与收尾", "en": "Turn history",
+      "keywords": ["起止","提醒","记账","收尾","对话","observe"],
+      "files": ["panorama/observe.py","panorama/store.py","tests/test_d07.py"],
+      "focus": "observe"
+    }
+  ]
+}

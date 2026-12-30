@@ -1,0 +1,213 @@
+#tm {
+  margin-top: 16px;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+#cp[aria-busy="true"] {
+  opacity: 0.58;
+  cursor: progress;
+}
+#tm p {
+  color: #b4c3da;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 0;
+}
+#tm h2 {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.25px;
+  line-height: 1.45;
+  margin: 10px 0 6px;
+  color: #f1f4ff;
+}
+#tm h2 span {
+  font-size: 18px;
+  color: #959dcd;
+  padding: 0 4px;
+}
+.tmScope,
+.tmSection {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid #2c3851;
+  background: #151d2e;
+}
+.tmScope {
+  padding: 14px 20px 18px;
+}
+.tmSelect {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(160px, 1fr);
+  gap: 14px;
+}
+.tmSelect label {
+  display: grid;
+  gap: 7px;
+  font-size: 12px;
+  color: #a7b6d2;
+  min-width: 0;
+}
+#tm .tmSelect select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+  color: #e5ebff;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  background-color: #0f1626;
+}
+.tmStack {
+  margin: 12px 0 7px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tmStack b {
+  font-weight: 500;
+}
+.tmTags,
+.tmSignals,
+.tmRoleName,
+.tmKicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tmSignals {
+  font-size: 13px;
+  color: #b9c7e0;
+  gap: 7px;
+}
+.tmSignals .icon {
+  color: #a8b5ff;
+}
+#tm .quiet {
+  min-height: 28px;
+  color: #b0beff;
+  font-size: 12.5px;
+  padding: 3px 0;
+}
+#tm .quiet:hover {
+  color: white;
+}
+.tmTop {
+  background:
+    radial-gradient(90% 170% at 100% -40%, #275075, transparent 80%),
+    linear-gradient(118deg, #252949, #15283f);
+  padding: 18px 21px;
+}
+.tmTop .tmKicker {
+  color: #b7c8fe;
+  font-size: 13px;
+  font-weight: 550;
+}
+.tmRole {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 13px;
+  border-top: 1px solid #293652;
+  padding: 17px 21px;
+}
+.tmRole .cpDetails {
+  align-self: center;
+}
+.tmRoleName b {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #f1f4ff;
+}
+#tm .tmRole p {
+  margin-top: 5px;
+}
+#tm .tmRole small {
+  display: block;
+  margin-top: 5px;
+  color: #97acd0;
+}
+.tmSkill {
+  display: grid;
+  gap: 9px;
+  padding: 17px 21px;
+  background: #122035;
+  border-top: 1px solid #2a3956;
+}
+.tmSkill .tmRoleName .icon {
+  color: #95b6ff;
+}
+.tmSkill .cpDetails {
+  margin-left: auto;
+}
+.tmSkill .quiet {
+  justify-self: start;
+}
+#tm .tmSkill p {
+  color: #bbdcd9;
+  background: #142f39;
+  border-radius: 9px;
+  padding: 11px 13px;
+}
+#cp .tmTags .cpChip {
+  font-size: 12px;
+  background: #202c44;
+  color: #b7c7e3;
+}
+#cp .tmSignals .cpChip {
+  font-size: 12px;
+}
+@media (max-width: 1280px) {
+  .tmTabs {
+    gap: 9px;
+  }
+  .tmTabs button {
+    font-size: 14px;
+    gap: 6px;
+  }
+}
+@media (max-width: 1140px) {
+  .tmTabs .icon {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .tmSelect {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .tmScope,
+  .tmRole,
+  .tmTop,
+  .tmSkill {
+    padding: 15px;
+  }
+  .tmRole {
+    gap: 9px;
+  }
+  .tmTabs {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .tmTabs button {
+    font-size: 13px;
+    padding-inline: 1px;
+  }
+  .tmTabs small {
+    display: none;
+  }
+  .tmRoleName b {
+    font-size: 14px;
+  }
+  #tm h2 {
+    font-size: 19px;
+  }
+  .tmStack {
+    margin-top: 9px;
+  }
+  #tm {
+    margin-top: 10px;
+  }
+}

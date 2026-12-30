@@ -1,0 +1,393 @@
+/* Local timeline and the selected milestone */
+#vrPanel {
+  display: grid;
+  grid-template-columns: minmax(230px, 26%) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+#vrPanel,
+.vrSummary {
+  overflow-wrap: anywhere;
+}
+#vrPanel .card,
+#vrPanel .stack,
+.vrPoint > span,
+.vrEvent,
+#vrPanel .vrDetail > * {
+  min-width: 0;
+}
+#vrPanel small {
+  color: #99aeca;
+  display: block;
+  font-size: 12px;
+  line-height: 1.75;
+}
+#vrPanel .card {
+  padding: 19px 21px;
+}
+#vrPanel .card .cap {
+  flex-wrap: wrap;
+}
+#vrPanel .card .cap h2 {
+  font-size: 16px;
+}
+#vrPanel .card .cap button {
+  font-size: 13px;
+}
+#vrPanel button.link {
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#vrPanel .tag {
+  max-width: 100%;
+  white-space: normal;
+}
+#vrPanel code {
+  font:
+    12px/1.6 Consolas,
+    monospace;
+  color: #a9bfdf;
+}
+.vrList,
+.vrGit {
+  max-height: 465px;
+  overflow: auto;
+}
+.vrList {
+  display: grid;
+  gap: 5px;
+  padding: 2px 0;
+}
+#vrPanel button.vrPoint {
+  position: relative;
+  display: flex;
+  align-items: start;
+  justify-content: start;
+  text-align: left;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: none;
+  white-space: normal;
+  font-size: 13px;
+  padding: 13px 12px;
+  line-height: 1.6;
+  color: #aabada;
+  width: 100%;
+  font-weight: 400;
+}
+#vrPanel button.vrPoint[aria-pressed="true"] {
+  background: linear-gradient(110deg, #293962, #1d2947);
+  border-color: #455e94;
+  color: #d7e6ff;
+}
+#vrPanel button.vrPoint:hover {
+  background-color: #223154;
+}
+.vrPoint i {
+  display: block;
+  flex: none;
+  border-radius: 50%;
+  margin-top: 7px;
+  background: #151f38;
+  border: 2px solid #849edf;
+  width: 10px;
+  height: 10px;
+}
+.vrPoint:not(:last-child):after {
+  position: absolute;
+  left: 16px;
+  top: 31px;
+  bottom: -25px;
+  content: "";
+  border-left: 1px dashed #5d719a;
+}
+.vrPoint[data-version=""] i {
+  border-color: #57d9ca;
+}
+.vrPoint[aria-pressed="true"] i {
+  background: #abcaff;
+  box-shadow:
+    0 0 0 4px #90aff525,
+    0 0 11px #8caee7;
+}
+.vrPoint b,
+.vrPoint span span {
+  display: block;
+}
+.vrPoint b {
+  font-size: 15px;
+  color: #edf3ff;
+  margin-bottom: 2px;
+  line-height: 1.5;
+}
+.vrPoint small {
+  margin-top: 4px;
+}
+.vrCommit {
+  padding: 11px 0;
+  display: grid;
+  gap: 5px;
+  justify-items: start;
+}
+.vrCommit + .vrCommit,
+.vrEvent + .vrEvent,
+.vrFile + .vrFile {
+  border-top: 1px solid var(--border);
+}
+.vrCommit:first-child {
+  padding-top: 0;
+}
+.vrCommit > div,
+.vrBase,
+.vrMeta,
+.vrProof,
+.vrCheck,
+.vrEvidence,
+.vrChips,
+.vrFile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.vrCommit svg,
+.vrMeta svg,
+.vrCheck svg {
+  color: #90abef;
+  flex: none;
+}
+.vrHero {
+  padding: 19px 24px 0;
+}
+.vrHero .row {
+  gap: 9px;
+}
+.vrBase,
+.vrMeta {
+  color: #b3c8e6;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+#vrBase {
+  min-width: 100px;
+  width: auto;
+  max-width: 180px;
+  padding: 6px 10px;
+  border: 1px solid #44618e;
+  background: #162444;
+  font-size: 13px;
+  border-radius: 8px;
+  color: #e5ecff;
+}
+#vrTitle {
+  font-size: 21px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 12px 0;
+  font-weight: 600;
+  line-height: 1.5;
+}
+#vrTitle strong {
+  color: #9bc5ff;
+  font-size: 28px;
+}
+.vrMeta {
+  margin: 7px 0;
+  line-height: 1.6;
+}
+.vrMeta .tag svg {
+  margin-right: 5px;
+}
+.vrStats {
+  margin-top: 17px;
+  padding: 17px 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #91afdd3d;
+  gap: 12px;
+}
+.vrStat {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  color: #c0d1ef;
+  font-size: 13px;
+}
+.vrStat b {
+  font-size: 24px;
+  color: #f3f7ff;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.vrStat.added b {
+  color: #65ebc9;
+}
+.vrStat.changed b {
+  color: #a6c3ff;
+}
+.vrStat.removed b {
+  color: #ffd396;
+}
+.vrFirst {
+  grid-column: span 3;
+  color: #b6c9ef;
+  font-size: 13px;
+  align-self: center;
+  line-height: 1.6;
+}
+.vrChips,
+.vrEvidence {
+  flex-wrap: wrap;
+  margin: 10px 0 12px;
+}
+.vrChips span {
+  background: #243251;
+  color: #cdddf9;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+.vrChips b {
+  color: #9db7ef;
+}
+.vrDelta span {
+  background: #153744;
+  color: #88e0d9;
+}
+.vrEvidence {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+.vrFile {
+  padding: 10px 0;
+}
+.vrFile .tag {
+  flex: none;
+}
+.vrFile button.link {
+  font:
+    13px/1.6 Consolas,
+    monospace;
+}
+.vrFile button.link svg {
+  flex: none;
+}
+#vrFiles {
+  max-height: 235px;
+  overflow: auto;
+  margin-bottom: 8px;
+}
+.vrProof,
+.vrSummary {
+  align-items: start;
+  background: #15293b;
+  border: 1px solid #285164;
+  border-radius: 13px;
+  padding: 15px 20px;
+  line-height: 1.7;
+  font-size: 13px;
+  color: #c1d8e5;
+}
+.vrProof svg {
+  color: #70d9ce;
+  flex: none;
+  margin-top: 3px;
+}
+.vrProof b,
+.vrSummary b {
+  color: #89e6d9;
+  font-size: 14px;
+}
+.vrProof p,
+.vrEvent p,
+.vrSummary p {
+  margin: 3px 0 0;
+  color: inherit;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+.vrEvent {
+  font-size: 13px;
+  color: #bfcee7;
+  padding: 15px 0;
+}
+.vrEvent b {
+  font-size: 14px;
+  color: #e0edff;
+}
+.vrCheck {
+  margin: 6px 0;
+  color: #86d7ce;
+  align-items: start;
+}
+.vrCheck svg {
+  margin-top: 4px;
+}
+#knowledgeHost[aria-busy="true"] #vrPanel {
+  opacity: 0.65;
+  pointer-events: none;
+}
+@media (max-width: 1150px) {
+  .vrStat {
+    align-items: start;
+    flex-direction: column;
+  }
+  .vrHero {
+    padding: 17px 18px 0;
+  }
+}
+@media (max-width: 810px) {
+  #vrPanel {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .vrRail {
+    display: contents;
+  }
+  .vrRail > .card:last-child {
+    order: 3;
+  }
+  #vrPanel .card {
+    padding: 15px;
+  }
+  .vrList {
+    display: flex;
+    overflow: auto;
+    scroll-snap-type: x proximity;
+  }
+  #vrPanel button.vrPoint {
+    flex: 0 0 170px;
+    padding: 9px;
+    scroll-snap-align: start;
+    gap: 8px;
+  }
+  .vrPoint:not(:last-child):after,
+  .vrPoint span span {
+    display: none;
+  }
+  .vrPoint b {
+    font-size: 14px;
+  }
+  #vrTitle {
+    font-size: 18px;
+  }
+  #vrTitle strong {
+    font-size: 24px;
+  }
+  .vrStat {
+    font-size: 12px;
+  }
+  .vrStats {
+    gap: 9px;
+  }
+  .vrStat b {
+    font-size: 21px;
+  }
+  .vrProof {
+    padding: 13px;
+  }
+}

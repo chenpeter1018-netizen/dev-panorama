@@ -1,21 +1,66 @@
-MIT License
-
+Thoth Console Source Available License 1.0
 Copyright (c) 2026 chenpeter1018-netizen
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Scope
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+"Software" means the Thoth Console code, documentation and artwork supplied
+under this license, to the extent the copyright holder controls those rights.
+The restrictions below also apply to modified versions and to substantial
+portions of the Software, regardless of branding or packaging.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+This license does not replace earlier grants for copies made available under
+MIT, including Dev Panorama v0.1.0-preview.1 and v0.1.0-preview.2. See
+LICENSE-MIT-legacy.txt for the original MIT notice and terms. Third-party
+materials retain their respective licenses.
+
+2. Permission
+
+Subject to the conditions below, the copyright holder grants you a worldwide,
+nonexclusive, royalty-free license to use, study, copy, run, host, modify
+and distribute the Software in source or binary form.
+
+Individuals and organizations, including for-profit businesses, may deploy
+and use the Software internally for any purpose, including commercial work,
+without paying a license fee. This includes providing internal access to
+employees and contractors working on the organization's behalf. You may use
+the Software to build, operate or sell your own products and to deliver paid
+client work. You may share the Software with others on a noncommercial basis.
+
+3. Activities requiring separate permission
+
+Without separate written permission from the copyright holder, you may not:
+
+(a) sell, resell, rent or license copies of the Software for compensation,
+(b) commercially distribute the Software to third parties, including as a
+    component or bonus of a paid product, service, subscription or bundle, or
+(c) offer third parties paid access to a hosted instance of the Software
+    or its functionality, whether billed separately or included in a fee
+    for another product or service.
+
+Internal use within an organization is not commercial distribution or a paid
+hosting offering merely because the organization earns revenue. Paying for
+infrastructure to run your own internal instance is permitted. These limits
+apply to the Software itself, not to independent work created or managed
+with it.
+
+4. Redistribution
+
+When redistributing the Software, include this license, copyright notices
+and applicable third-party notices. Clearly identify modifications. Preserve
+these terms for the covered material and do not represent a modified version
+as an official release.
+
+5. Your work
+
+No ownership rights in your projects, data or independent output are
+transferred by use of the Software. You choose the terms for that work.
+If you include the Software itself in a deliverable, that material remains
+subject to this license.
+
+6. Reservation and disclaimer
+
+All rights not expressly granted are reserved. To the extent permitted by
+applicable law, the Software is provided "as is" without warranty of any kind,
+including merchantability, fitness for a particular purpose or noninfringement.
+To that same extent the copyright holder is not liable for any claim, damage
+or loss arising out of the Software or its use.

@@ -1,0 +1,220 @@
+#dc {
+  max-width: 1260px;
+  margin: auto;
+  display: grid;
+  gap: 18px;
+  overflow-wrap: anywhere;
+}
+#dc :is(h1, h2, h3, p) {
+  margin: 0;
+}
+#dcUpdate progress { width:100%; accent-color:var(--accent); }
+#dcUpdate .dcNotes { margin-top:8px; white-space:pre-wrap; }
+#dc h1 {
+  font-size: clamp(24px, 2vw, 32px);
+  margin-bottom: 6px;
+}
+#dc h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  color: #edf3ff;
+}
+#dc h2 svg,
+#dc .dcIdent {
+  color: #64e4d5;
+}
+#dc p,
+#dc small {
+  color: #aab8d1;
+  line-height: 1.65;
+  font-size: 14px;
+}
+#dc small {
+  font-size: 12px;
+}
+#dc :is(.dcRow, .dcButtons, .dcCheck, .dcIdent, .dcConsent) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+#dc .dcButtons {
+  justify-content: flex-start;
+}
+#dc :is(.dcCard, .dcMain, .dcSuccess) {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid #2b384f;
+  border-radius: 18px;
+  padding: clamp(16px, 2vw, 24px);
+  background: #131b29;
+}
+#dc .dcGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  gap: 20px;
+}
+#dc .dcRail {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+#dc .dcMain {
+  background:
+    linear-gradient(110deg, #112534 8%, #112133c9 75%, #18264180),
+    linear-gradient(0deg, #141e2c 6%, transparent 85%),
+    url("/ridge.png") no-repeat center/cover;
+  border-color: #325563;
+}
+#dc .dcMain h2 {
+  font-size: 24px;
+}
+#dc .dcIdent {
+  font-weight: 600;
+  justify-content: flex-start;
+  font-size: 13px;
+}
+#dc .dcStats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: #0c1523bd;
+  border: 1px solid #36485c;
+  border-radius: 12px;
+  gap: 8px;
+  padding: 14px 8px;
+}
+#dc .dcStats > div {
+  font-size: 12px;
+  color: #afc3de;
+  text-align: center;
+}
+#dc strong {
+  display: block;
+  font-size: 22px;
+  color: #f2f7ff;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 3px;
+}
+#dc .dcPreview .dcStats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#dc .dcPreview {
+  border-color: #427e86;
+}
+#dc :is(.dcTag, .dcWarn, .dcNotice) {
+  color: #f2c487;
+  background: #332b24;
+  border-radius: 10px;
+  font-size: 13px;
+  padding: 12px 16px;
+  line-height: 1.6;
+}
+#dc .dcTag {
+  border-radius: 18px;
+  font-size: 12px;
+  padding: 4px 10px;
+}
+#dc :is(.dcGood, .dcSuccess) {
+  background: #113330;
+  color: #78e7d5;
+  border-color: #23554f;
+}
+#dc .dcWarn {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+#dc svg {
+  flex: none;
+}
+#dc .dcWarn svg {
+  margin-top: 2px;
+}
+#dc .dcNotice:empty {
+  display: none;
+}
+#dc .dcPath {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#dc code {
+  background: #0c1320;
+  border-radius: 8px;
+  font:
+    13px/1.65 Consolas,
+    monospace;
+  color: #cee1f6;
+  padding: 8px 12px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+#dc .dcCheck {
+  font-size: 14px;
+}
+#dc label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+#dc .dcConsent {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  cursor: pointer;
+}
+#dc #dcAgree {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  accent-color: #66e6d3;
+  margin: 0;
+}
+#dc :is(select, input) {
+  min-width: 0;
+  width: 100%;
+}
+#dc button {
+  white-space: normal;
+  height: auto;
+  min-height: 38px;
+  justify-content: center;
+}
+#dc button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+@media (max-width: 1060px) {
+  #dc .dcGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  #dc .dcStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #dc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #dc .dcGrid {
+    gap: 16px;
+  }
+}
+#dc details summary {
+  cursor: pointer;
+  color: #a8c0e0;
+  font-size: 14px;
+}
+#dc details[open] .dcPath {
+  margin-top: 12px;
+}
+#dc .guideState {
+  padding: 0;
+  border: none;
+}

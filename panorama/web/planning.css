@@ -1,0 +1,623 @@
+#plRoot {
+  margin: 0 auto;
+  max-width: 1320px;
+  overflow-wrap: anywhere;
+}
+#plRoot .heading {
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+#plRoot .card {
+  padding: 22px;
+  min-width: 0;
+}
+#plRoot .card .cap {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#plRoot h2 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+#plRoot small {
+  display: block;
+  color: #a2b3ce;
+  line-height: 1.65;
+  font-size: 13px;
+}
+#plRoot label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #ccdbf5;
+  min-width: 0;
+  font-size: 14px;
+}
+#plRoot input:not([type="checkbox"]),
+#plRoot select,
+#plRoot textarea {
+  background-color: #0e172a;
+  border-color: #334563;
+  min-width: 0;
+  width: 100%;
+  font-size: 14px;
+  border-radius: 9px;
+}
+#plRoot input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: #8973ff;
+}
+#plRoot p {
+  margin: 5px 0 10px;
+  line-height: 1.7;
+  color: #bccbe2;
+}
+#plRoot .plSteps {
+  margin: 0 0 20px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #8598bb;
+}
+.plSteps li {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+}
+.plSteps li:last-child {
+  flex: initial;
+}
+.plSteps li:not(:last-child)::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #344363;
+}
+.plSteps li.past::after {
+  background: #56c7c3;
+}
+.plSteps span,
+.plInfo span,
+.plPath span {
+  flex: none;
+  font:
+    600 12px/1 ui-monospace,
+    Consolas,
+    monospace;
+  color: #90a8d4;
+}
+.plSteps span,
+.plInfo span {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  width: 30px;
+  border: 1px solid #384768;
+  border-radius: 50%;
+}
+.plSteps .on {
+  color: #eff5ff;
+  font-weight: 600;
+}
+.plSteps .on span {
+  background: #7267ef;
+  color: white;
+  border-color: #988cff;
+  box-shadow: 0 0 16px #6e65e958;
+}
+.plSteps .past,
+.plSteps .past span {
+  color: #6adfc9;
+  border-color: #337870;
+}
+#plError:empty {
+  display: none;
+}
+#plError {
+  border-radius: 10px;
+  padding: 13px 16px;
+  background: #432531;
+  color: #ffc8cb;
+  margin-bottom: 12px;
+}
+.plStart,
+.plGrid,
+.plPair,
+.plOptions {
+  display: grid;
+  gap: 17px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.plStart {
+  grid-template-columns: minmax(0, 1.6fr) minmax(290px, 1fr);
+  align-items: stretch;
+}
+.plStart .card {
+  display: flex;
+  flex-direction: column;
+}
+#plRoot .plCanvas,
+#plRoot .plAside {
+  padding: 30px;
+  gap: 11px;
+}
+#plRoot .plCanvas {
+  background:
+    radial-gradient(ellipse at right top, #283763a1, transparent 60%), #151d32;
+  border-color: #384c75;
+}
+#plRoot .plCanvas h2 {
+  font-size: clamp(23px, 2.3vw, 32px);
+  letter-spacing: -0.02em;
+  margin-top: 9px;
+}
+#plRoot .plCanvas p {
+  margin-top: -4px;
+}
+.plMark {
+  font-weight: 600;
+  color: #99baff;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#plRoot .plIdea {
+  position: relative;
+}
+#plRoot #plIdea {
+  padding: 19px 19px 33px;
+  background: #0e1629cb;
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 155px;
+  resize: vertical;
+}
+#plRoot #plLimit {
+  position: absolute;
+  right: 15px;
+  bottom: 10px;
+  font-size: 12px;
+}
+.plPresets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.plPresets .quiet {
+  font-size: 13px;
+  min-height: 30px;
+  padding: 5px 10px;
+  background: #263456;
+  border-radius: 7px;
+  color: #bdcffa;
+}
+.plPresets .quiet:hover {
+  background: #394c77;
+  color: #fff;
+}
+.plBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.plBar .group,
+.plBar > button {
+  flex: none;
+  max-width: 100%;
+}
+.plCanvas .plBar,
+.plAside button {
+  margin-top: auto;
+}
+.plCanvas .plBar small,
+.plSaved > div:first-child {
+  flex: 1 1 215px;
+}
+.plInfo {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #29364e;
+}
+.plInfo span {
+  color: #67e6d7;
+  border-color: #2b645f;
+  background: #133536;
+}
+.plInfo b {
+  font-size: 15px;
+}
+#plRoot .plInfo p {
+  font-size: 14px;
+  margin: 4px 0;
+  color: #a7bbd8;
+}
+.plGrid > section {
+  height: 100%;
+}
+#plRoot fieldset {
+  padding: 0;
+  border: 0;
+  margin: 2px 0;
+  min-width: 0;
+}
+#plRoot legend {
+  color: #ccdbf5;
+  margin-bottom: 10px;
+}
+.plOptions {
+  gap: 10px;
+}
+#plRoot .plOptions label {
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  padding: 12px;
+  background: #182239;
+  border: 1px solid #30425d;
+  border-radius: 10px;
+}
+#plRoot .plOptions label:has(:checked) {
+  background: #2a2b53;
+  border-color: #6c61c1;
+  color: #e0deff;
+}
+.plHelp,
+.plSaved {
+  border: 1px solid #30476a;
+  background: #192940;
+  border-radius: 12px;
+  color: #bfcee5;
+  padding: 16px;
+  line-height: 1.7;
+}
+.plHelp {
+  margin-top: auto;
+}
+.plSaved b {
+  color: #c5fff2;
+}
+#plRoot .plVision {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: #3c5e94;
+  background:
+    linear-gradient(90deg, #91c3ff0b 1px, transparent 1px) 0 0/30px 30px,
+    linear-gradient(#91c3ff0b 1px, transparent 1px) 0 0/30px 30px,
+    radial-gradient(ellipse at 86% 55%, #15586f 0, transparent 46%),
+    linear-gradient(116deg, #1d2243, #192d53 65%, #13273f);
+  padding: 26px 30px;
+}
+.plVision::before,
+.plVision::after {
+  content: "";
+  position: absolute;
+  right: 3%;
+  top: 28%;
+  width: 29%;
+  height: 35%;
+  border: 1px solid #82cfed4d;
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  z-index: -1;
+  box-shadow:
+    0 0 32px #3ddfec14,
+    inset 0 0 29px #84aafa18;
+}
+.plVision::after {
+  transform: rotate(22deg);
+  background: radial-gradient(
+    circle,
+    #edffff 2px,
+    #56dfddaa 3px,
+    transparent 30px
+  );
+}
+#plRoot .plVision h2 {
+  font-size: clamp(23px, 2vw, 32px);
+  margin: 18px 0 5px;
+  letter-spacing: -0.02em;
+}
+#plRoot .plVision p {
+  color: #f2f6ff;
+  font-size: 17px;
+  max-width: 77%;
+  line-height: 1.6;
+}
+#plRoot .plVision small {
+  color: #b6d0ed;
+}
+.plPath {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  margin-top: 20px;
+}
+.plPath div {
+  position: relative;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  border: 1px solid #476091;
+  background: #112343df;
+  padding: 13px;
+  border-radius: 10px;
+}
+.plPath span {
+  color: #70e2d7;
+}
+.plPath div:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -21px;
+  top: calc(50% - 12px);
+  color: #86d4f4;
+}
+.plPairLine {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  gap: 12px;
+  line-height: 1.65;
+  padding: 13px 0;
+  border-bottom: 1px solid #283448;
+  color: #c1cee6;
+}
+.plPairLine:last-of-type {
+  border: none;
+}
+.plPairLine b {
+  color: #adbef7;
+  font-weight: 500;
+}
+.plPhase {
+  margin-top: 16px;
+}
+.plPhase > b {
+  display: block;
+  color: #9dc3ff;
+  margin: 0 0 3px;
+}
+#plRoot .plJob {
+  display: flex;
+  flex-direction: row;
+  padding: 13px 0;
+  gap: 10px;
+  align-items: flex-start;
+  border-bottom: 1px solid #2a3750;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  white-space: normal;
+}
+#plRoot .plJob > span:not(.tag) {
+  flex: 1;
+  min-width: 0;
+}
+.plJob b {
+  display: block;
+  margin: 0 0 4px;
+  color: #e0eafb;
+  font-size: 14px;
+}
+.plJob:has(:not(:checked)[type="checkbox"]) b {
+  color: #a4b5d3;
+}
+.plJob input {
+  margin: 3px 0 0;
+}
+#plRoot .plJob:hover {
+  background: #1b2842;
+}
+#plRoot li {
+  line-height: 1.7;
+}
+#plRoot .plBottom p {
+  margin: 0 0 15px;
+}
+.plBottom summary {
+  cursor: pointer;
+  color: #b1c7fa;
+}
+@media (max-width: 1080px) {
+  .plStart,
+  .plGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plPath {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .plPath div::after {
+    display: none;
+  }
+  #plRoot .plVision p {
+    max-width: 100%;
+  }
+}
+@media (max-width: 620px) {
+  #plRoot .card,
+  #plRoot .plCanvas,
+  #plRoot .plAside,
+  #plRoot .plVision {
+    padding: 16px;
+  }
+  .plPair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #plRoot .plSteps {
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .plSteps li,
+  .plSteps li:last-child {
+    flex: 1;
+    gap: 6px;
+    align-self: stretch;
+    font-size: 12px;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+  }
+  .plSteps li::after {
+    display: none;
+  }
+  #plRoot .plOptions label {
+    padding: 10px 6px;
+  }
+  .plVision::before,
+  .plVision::after {
+    display: none;
+  }
+  .plPath div {
+    padding: 11px 8px;
+  }
+  .plBar .group {
+    flex-wrap: wrap;
+  }
+  #plRoot .plJob {
+    flex-wrap: wrap;
+  }
+  #plRoot .plJob > span:not(.tag) {
+    flex-basis: 60%;
+  }
+  .plPairLine {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .plBar > .primary {
+    width: 100%;
+  }
+}
+
+.plIdentity,
+.plHistory b,
+.plExtra h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.plIdentity,
+.plHistory b {
+  color: #aeccff;
+}
+.plHistory {
+  margin-bottom: 18px;
+  background: #131d30;
+  border: 1px solid #2a3954;
+  border-radius: 14px;
+  padding: 16px 20px;
+}
+.plHistory > div:first-child {
+  flex: 1 1 200px;
+}
+#plRoot .plHistory label {
+  max-width: 100%;
+}
+#plRoot .plHistory select {
+  padding: 9px 11px;
+}
+#plRoot .plDelta {
+  border-color: #335b71;
+  background: linear-gradient(108deg, #142037, #112333);
+}
+#plRoot .plDelta h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.plDiffTable {
+  margin: 14px 0;
+}
+.plDiffRow {
+  display: grid;
+  grid-template-columns: minmax(90px, 0.52fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  line-height: 1.65;
+  padding: 12px 6px;
+  border-bottom: 1px solid #2a3953;
+  color: #a1b2cd;
+  font-size: 14px;
+}
+.plDiffRow b {
+  font-weight: 500;
+  color: #c9dafa;
+}
+.plDiffRow span:last-child,
+.plImpact b {
+  color: #71ecdb;
+}
+.plDiffRow:first-child {
+  font-size: 13px;
+  background: #20314b;
+  border-radius: 6px;
+  padding: 9px 6px;
+}
+.plImpact {
+  font-size: 14px;
+  color: #cbd7f1;
+}
+.plImpact b {
+  font-size: 18px;
+}
+.plExtra textarea {
+  resize: vertical;
+}
+#plRoot .plWarning {
+  color: #ffc980;
+}
+#plRoot #plError button {
+  margin: 7px;
+}
+.plExamples {
+  margin-top: 12px;
+}
+@media (max-width: 620px) {
+  .plDiffRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 9px;
+    font-size: 13px;
+  }
+  .plDiffRow b {
+    grid-column: 1/-1;
+    color: #a9bdff;
+  }
+  .plDiffRow:first-child b {
+    display: none;
+  }
+  #plRoot .plHistory label {
+    width: 100%;
+  }
+  #plRoot .plExtra .plPair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #plRoot .plHistory button {
+    width: 100%;
+  }
+}
+
+.plChoice { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:7px; }
+.plChoice :is(input,select) { grid-column:1/-1; }
+#plRoot .plChoice input[hidden] {display:none}
+.plChoice .link { font-size:13px; padding:2px 0; min-height:24px; }
+#plRoot .plCoach { background:linear-gradient(110deg,#1c2546,#14262f); }
+.plCoach .plBar label { flex:1 1 280px; }
+.plCoach .plBar:last-child { align-items:end; }
+.plCoach b { display:flex; gap:10px; align-items:center; color:#7ce3d3; }
+#plRoot .plVision .tag { white-space:normal; max-width:100%; overflow-wrap:anywhere; }
+

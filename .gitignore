@@ -1,11 +1,13 @@
 # Private project records and local settings
 .panorama/
+__pycache__/
 .env*
 !.env.example
 *.pem
 *.key
 *.db
 *.sqlite*
+*.dpbackup
 *.log
 node_modules/
 .idea/

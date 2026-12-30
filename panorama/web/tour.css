@@ -1,0 +1,428 @@
+/* Shared by the dashboard and the offline sample. */
+.dpOffline {
+  padding: 0 24px 40px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 48% 0%, #151e39 0, transparent 60%), #0c1019;
+}
+#offlineTour {
+  max-width: 1100px;
+  margin: auto;
+}
+.dpTour,
+.start.dpStart {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+.dtTop,
+.dtLabel,
+.dtLogo,
+.dtActions,
+.dpActions,
+.dpExtras {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dtTop,
+.dtLabel {
+  justify-content: space-between;
+}
+.dtLogo {
+  font-size: 19px;
+  letter-spacing: -0.45px;
+  font-weight: 700;
+}
+.dtLogo img {
+  width: 32px;
+  height: 32px;
+}
+.dtLogo small {
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  background: #233455;
+  color: #aac4fc;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.dpOffline .dtTop {
+  border-bottom: 1px solid #29334a;
+  padding: 18px 0;
+}
+.dpTour p,
+.dpStart p {
+  line-height: 1.7;
+  margin: 0;
+  color: #b3c1d9;
+}
+.dpTour .dtInfo {
+  margin: 12px 0 15px;
+  font-size: 13px;
+}
+.dpIntro,
+.dtHero {
+  background:
+    linear-gradient(99deg, #0b1333fa 1%, #0b1333bc 33%, transparent 78%),
+    url(../../design/D04/ridge.png) center 48% / cover;
+  border: 1px solid #32467a;
+  border-radius: 18px;
+  padding: clamp(22px, 3.4vw, 38px);
+}
+.dpStart .dpIntro,
+#sampleTour .dtHero {
+  background-image:
+    linear-gradient(99deg, #0b1333fa 1%, #0b1333bc 33%, transparent 78%),
+    url(/ridge.png);
+}
+.dtHero {
+  padding-block: 26px;
+}
+.dpPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  color: #afdfff;
+  background: #112c52b3;
+  border: 1px solid #315885;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+.dpIntro h1,
+.dtHero h1,
+.dtSetup h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -0.6px;
+  font-weight: 660;
+  line-height: 1.24;
+  margin: 12px 0 8px;
+}
+.dtHero p,
+.dpIntro p {
+  max-width: 550px;
+  color: #d0ddf6;
+}
+.dpIntro .dpActions {
+  margin-top: 22px;
+}
+.dpIntro small {
+  color: #c6d4f1;
+}
+.dpDesktop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  border: 1px solid #2c4b57;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: linear-gradient(115deg, #102a34, #151e31);
+}
+.dpDesktop > div { flex: 1 1 340px; }
+.dpDesktop b { display: flex; align-items: center; gap: 8px; color: #6fe5ce; }
+.dpDesktop p { font-size: 13px; margin-top: 5px; }
+.dpStart > h2 {
+  font-size: 19px;
+  margin: 28px 0 16px;
+}
+.dpChoices,
+.dtGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.dpChoices .card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.dpChoices .card > svg {
+  color: #acb7ff;
+}
+.dpStart .card h3 {
+  font-size: 17px;
+}
+.dpChoices p {
+  flex: 1;
+}
+.dpChoices .dpActions {
+  margin-top: 6px;
+}
+.dpExtras {
+  margin: 14px 0;
+}
+.dpStart form {
+  margin-top: 16px;
+}
+.dtSteps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 20px 5px;
+}
+.dtSteps > div {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 14px;
+  color: #a8b5cf;
+  font-weight: 550;
+}
+.dtSteps > div:not(:last-child)::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #303b53;
+  margin-left: 8px;
+}
+.dtSteps span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 13px;
+  color: #cad5eb;
+  border: 1px solid #34415c;
+}
+.dtSteps .dtOn {
+  color: #e0e6ff;
+}
+.dtSteps .dtOn span {
+  background: #6661ea;
+  color: #fff;
+  border-color: #8b8eff;
+  box-shadow: 0 0 0 4px #7163e52b;
+}
+.dtSteps .dtDone span {
+  color: #6be4c1;
+  border-color: #327c70;
+  background: #193532;
+}
+.dtGrid {
+  grid-template-columns: 1.34fr 1fr;
+  align-items: start;
+}
+.dtBox {
+  min-width: 0;
+  border-radius: 16px;
+  border: 1px solid #2b354b;
+  padding: clamp(18px, 2.4vw, 29px);
+  background: #141b29;
+}
+.dtLabel {
+  font-size: 15px;
+}
+.dtLabel span {
+  padding: 4px 10px;
+  font-weight: 540;
+  font-size: 12px;
+  background: #1c373b;
+  color: #77e4cf;
+  border-radius: 7px;
+}
+.dtWork h2 {
+  margin: 22px 0 8px;
+  font-size: 22px;
+  line-height: 1.36;
+  outline: none;
+  font-weight: 630;
+  color: #f5f7ff;
+}
+.dtWork label {
+  display: block;
+  color: #c9d5e8;
+  font-size: 13px;
+  margin: 24px 0 0;
+}
+.dtWork input {
+  display: block;
+  margin-top: 7px;
+  width: 100%;
+  color: #fff;
+  font-size: 15px;
+}
+.dtIdea {
+  padding: 15px 16px;
+  border-radius: 10px;
+  background: #212a43;
+  color: #dce6ff;
+  font-weight: 540;
+  margin-top: 20px;
+}
+.dtWork .dtActions,
+.dtSetup .dtActions {
+  margin-top: 24px;
+}
+.dtBrief {
+  margin-top: 16px;
+  padding-left: 14px;
+  border-left: 2px solid #7680ee;
+}
+.dtBrief b {
+  color: #becaff;
+}
+.dtBrief p {
+  margin-top: 6px;
+}
+.dtLog ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dtLog li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.dtLog li span {
+  margin: 6px 3px 0;
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  background: #7284b1;
+  box-shadow: 0 0 0 3px #7384b022;
+  flex-shrink: 0;
+}
+.dtLog li:first-child span {
+  background: #62dcb9;
+  box-shadow: 0 0 0 4px #62dcb91c;
+}
+.dtLog li p {
+  margin-top: 2px;
+}
+.dtMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 22px 0 16px;
+}
+.dtMetrics button {
+  display: block;
+  text-align: left;
+  background: #0d1423;
+  border: 1px solid #2d3952;
+  padding: 12px 15px;
+  color: #aab9d5;
+  border-radius: 11px;
+  font-size: 13px;
+}
+.dtMetrics strong {
+  display: block;
+  color: #d4daff;
+  font-size: 24px;
+  font-weight: 640;
+}
+.dtMetrics button:hover,
+.dtMetrics button[aria-expanded="true"] {
+  border-color: #888bee;
+  background: #1b2340;
+}
+.dtEntries {
+  padding: 11px 16px;
+  margin: 0 0 14px;
+  list-style: none;
+  border-radius: 10px;
+  background: #0d1423;
+  font-size: 13px;
+  color: #c4d1ec;
+}
+.dtEntries li {
+  padding: 4px 0;
+}
+.dtEntries .dtCurrent {
+  color: #77e4cf;
+  font-weight: 600;
+}
+.dtMetrics button:last-child strong {
+  color: #75e1c7;
+}
+.dtSetup {
+  margin-top: 35px;
+}
+.dtSetup .dtGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 24px 0 18px;
+}
+.dtSetup .dtBox p {
+  margin: 10px 0;
+}
+.dtSetup code {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 8px 13px;
+}
+.dtSetup a {
+  color: #a7bdff;
+}
+@media (max-width: 1030px) {
+  .dtGrid,
+  .dpChoices {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 660px) {
+  .dtSteps {
+    gap: 6px;
+    padding-inline: 0;
+  }
+  .dtSteps > div {
+    flex-direction: column;
+    text-align: center;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .dtSteps > div:not(:last-child)::after {
+    display: none;
+  }
+  .dtSetup .dtGrid {
+    grid-template-columns: 1fr;
+  }
+  .dtMetrics button {
+    display: block;
+    text-align: left;
+    padding: 10px;
+  }
+  .dpOffline {
+    padding: 0 14px 28px;
+  }
+  .dtTop,
+  .dtActions,
+  .dpActions {
+    gap: 6px;
+  }
+  .dtHero,
+  .dpIntro {
+    padding: 20px;
+    background-position: 58% center;
+  }
+  .dtHero p,
+  .dpIntro p {
+    font-size: 13px;
+    text-shadow: 0 1px 3px #070d23;
+  }
+  .dpStart .card {
+    padding: 19px;
+  }
+  .dtTop button {
+    font-size: 13px;
+    min-height: 38px;
+    padding: 7px;
+  }
+  .dtTop .dtActions {
+    justify-content: space-between;
+    flex: 1 0 100%;
+  }
+  .dtWork h2 {
+    font-size: 19px;
+  }
+}

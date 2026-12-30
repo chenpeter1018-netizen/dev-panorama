@@ -1,0 +1,123 @@
+#rp.taskReport .rpState {
+  text-align: right;
+  max-width: 32%;
+  font-size: 13px;
+}
+#rp .trStatus {
+  color: var(--light);
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 2px 7px;
+  background: #a7b4fb11;
+}
+#rp .trPair {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--light);
+}
+#rp .trPair:first-of-type {
+  margin-top: 8px;
+}
+#rp .trPair strong {
+  text-align: right;
+  color: #f4f5ff;
+}
+#rp .trPair:last-child {
+  border: none;
+  padding-bottom: 0;
+}
+#rp .trTimeline {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  max-height: 350px;
+  overflow-y: auto;
+}
+#rp .trTimeline li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 9px 6px 9px 0;
+  font-size: 13px;
+}
+#rp .trTimeline li > span {
+  width: 28px;
+  height: 23px;
+  line-height: 23px;
+  text-align: center;
+  border-radius: 5px;
+  background: #8692da21;
+  color: #bec9ff;
+}
+#rp .trTimeline li > div {
+  margin-left: auto;
+  color: var(--light);
+}
+#rp .trMark {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--dim);
+  font-size: 12px;
+}
+#rp .trYes {
+  color: var(--good);
+}
+#rp .trEmpty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.7;
+  color: #ccdaef;
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px dashed #49577a;
+  border-radius: 10px;
+}
+#trPrivate {
+  overflow-wrap: anywhere;
+}
+#trPrivate .trEvent {
+  border-top: 1px solid var(--border);
+  padding: 15px 0;
+  line-height: 1.65;
+}
+#trPrivate .trEvent small {
+  display: block;
+  color: var(--dim);
+}
+#trPrivate .trEvent p {
+  margin: 5px 0 0;
+  white-space: pre-wrap;
+}
+#trPrivate .trEvent p b {
+  color: var(--accent);
+}
+@media (max-width: 550px) {
+  #rp.taskReport .rpStep {
+    display: none;
+  }
+  #rp.taskReport .rpStage summary {
+    gap: 6px;
+  }
+  #rp.taskReport .rpState {
+    font-size: 12px;
+  }
+  #rp.taskReport .rpStage .rpLine {
+    gap: 5px;
+  }
+  #rp.taskReport .rpBanner .rpRow {
+    display: block;
+  }
+  #rp.taskReport .rpBanner .rpButtons {
+    margin-top: 10px;
+  }
+  #rp .trTimeline li > div {
+    font-size: 12px;
+  }
+}

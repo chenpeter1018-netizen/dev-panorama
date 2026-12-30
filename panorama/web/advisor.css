@@ -1,0 +1,653 @@
+#advisor {
+  max-width: 1430px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+#advisor .heading {
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+#advisor .heading > .group {
+  flex-wrap: wrap;
+}
+.adMode,
+.adPills,
+.adBar,
+.adApprove,
+.artToolbar,
+.artToolbar > div,
+.artSteps,
+.adTitle,
+.adTitle > div,
+.adCaution {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.adMode {
+  background: #0b1221;
+  border: 1px solid #293756;
+  border-radius: 12px;
+  padding: 4px;
+}
+.adTitle,
+.adBar,
+.adApprove,
+.artToolbar {
+  justify-content: space-between;
+}
+.adGrid,
+.adPair,
+.adFields {
+  display: grid;
+  grid-template-columns: minmax(0, 0.89fr) minmax(0, 1.11fr);
+  gap: 18px;
+  align-items: start;
+}
+.adTalk,
+.adSheet,
+.adPanel,
+.adStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+#advisor .card {
+  padding: 21px;
+  min-width: 0;
+}
+#advisor .adTalk {
+  background:
+    radial-gradient(ellipse at 0 -100%, #28335e 0, transparent 66%), #141c2d;
+}
+.adTitle > div:first-child {
+  font-size: 17px;
+  font-weight: 600;
+}
+.adTitle .icon,
+.adMark {
+  color: #a9adff;
+}
+.adTitle > div b {
+  color: #edf2ff;
+}
+.adTitle > div small {
+  font-weight: 400;
+}
+#advisor small,
+.artBox small {
+  color: #a2b5d0;
+  line-height: 1.65;
+  font-size: 13px;
+  display: block;
+}
+#advisor .adTitle > div:first-child small {
+  flex-basis: 100%;
+}
+#advisor button,
+.artBox button {
+  min-height: 33px;
+  font-size: 13px;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.5;
+}
+#advisor .primary {
+  min-height: 39px;
+}
+#advisor .adMode button {
+  min-height: 30px;
+}
+#advisor .adSheet {
+  background: linear-gradient(154deg, #18253f, #141b2a 57%);
+  border-color: #2b405b;
+}
+#advisor .adVision {
+  margin: -3px 0 0;
+  color: #d0dcf3;
+  line-height: 1.6;
+}
+#adChat {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow: auto;
+  min-height: 155px;
+  max-height: 315px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #445579 #131827;
+}
+.adGreeting {
+  padding: 15px 3px;
+  line-height: 1.7;
+}
+.adGreeting b {
+  font-size: 21px;
+  line-height: 1.6;
+}
+.adGreeting p {
+  margin: 10px 0 20px;
+  color: #aebfdb;
+}
+.adBubble {
+  align-self: flex-start;
+  max-width: 96%;
+  line-height: 1.75;
+}
+.adBubble > div {
+  white-space: pre-line;
+  font-size: 14px;
+}
+.adBubble.human {
+  align-self: flex-end;
+  max-width: 91%;
+  background: #303763;
+  border: 1px solid #434c88;
+  padding: 12px 15px;
+  border-radius: 14px 14px 3px 14px;
+}
+.adBubble.advisor {
+  padding-left: 14px;
+  border-left: 2px solid #68d6c7;
+  color: #d6e2fa;
+}
+#advisor .adBubble.advisor small {
+  color: #7ce6d3;
+}
+.adQuestion {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  border-top: 1px solid #2f3a53;
+  padding-top: 16px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+#advisor .adOpts {
+  gap: 6px;
+}
+#advisor .adOpts button {
+  min-height: 31px;
+  padding: 5px 10px;
+  background: #1b2538;
+  border: 1px solid #33415d;
+  border-radius: 9px;
+}
+#advisor .adOpts button.chosen {
+  background: #16363e;
+  color: #8be5d4;
+  border-color: #285658;
+}
+#advisor input,
+#advisor select,
+#advisor textarea {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  border: 1px solid #354361;
+  border-radius: 9px;
+  background: #0c1424;
+  line-height: 1.6;
+  font-size: 14px;
+  padding: 10px 13px;
+  color: #e4edff;
+}
+#advisor input[type="color"] {
+  height: 40px;
+  width: 69px;
+  padding: 4px;
+}
+#advisor textarea {
+  resize: vertical;
+}
+#advisor .adInput {
+  border: 1px solid #495885;
+  background: #0c1424;
+  box-shadow: 0 6px 22px #080d1e3b;
+  border-radius: 14px;
+  padding: 7px 11px 10px;
+}
+#advisor .adInput:focus-within {
+  border-color: #918aff;
+}
+#advisor #advMessage {
+  border: 0;
+  padding: 9px 5px;
+  box-shadow: none;
+  outline: none;
+  min-height: 82px;
+  font-size: 15px;
+}
+#advisor .adInput .adBar {
+  padding-top: 5px;
+}
+.adEmpty {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 410px;
+  text-align: center;
+  gap: 16px;
+  padding: 14px;
+}
+.adEmpty h2 {
+  font-size: 21px;
+  line-height: 1.55;
+}
+.adEmpty p {
+  line-height: 1.7;
+  color: #a1b4d0;
+  margin: 0;
+}
+.adOrbit {
+  width: 128px;
+  height: 128px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: #a5ffef;
+  background: radial-gradient(circle, #347084, transparent 66%);
+}
+.adOrbit:before,
+.adOrbit:after {
+  content: "";
+  position: absolute;
+  inset: 22px -9px;
+  border-radius: 55%;
+  border: 1px solid #77e0f5;
+  transform: rotate(-34deg);
+}
+.adOrbit:after {
+  transform: rotate(34deg);
+  border-color: #8c96f5;
+}
+#advisor .adPanel {
+  margin-bottom: 16px;
+  border-color: #3b5071;
+}
+#advisor .adPanel h2 {
+  font-size: 18px;
+}
+#advisor label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #b9cce7;
+}
+.adFields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 14px;
+  gap: 8px;
+}
+.adDetails {
+  border-top: 1px solid #2a3a58;
+  padding-top: 13px;
+}
+.adDetails summary,
+.plVisual summary {
+  color: #afc9fc;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 14px;
+}
+.adDetails > label,
+.adDetails > button {
+  margin-top: 12px;
+}
+.adDetails p,
+.adFocus {
+  font-size: 14px;
+  color: #c4d5ec;
+  line-height: 1.75;
+}
+.adFocus {
+  margin: 0;
+  border-left: 2px solid #a199fe;
+  padding: 0 14px;
+}
+#advisor .adApprove small {
+  flex: 1 1 150px;
+}
+#adThumb {
+  max-width: 70%;
+  max-height: 130px;
+  object-fit: contain;
+  border-radius: 9px;
+}
+#adPrompt {
+  font-family: Consolas, monospace;
+  font-size: 13px;
+}
+#adError:not(:empty),
+.adCaution {
+  background: #362c2b;
+  color: #ffd2a6;
+  border: 1px solid #6f544d;
+  padding: 14px;
+  border-radius: 10px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.artBox {
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+}
+.artFrame {
+  border-radius: 13px;
+  overflow: hidden;
+  background: #0b152a;
+  border: 1px solid #36486a;
+}
+.artFrame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.artSteps {
+  gap: 6px;
+}
+.artSteps button {
+  overflow-wrap: anywhere;
+}
+.artBox .artSteps button,
+.artBox .artToolbar button {
+  min-height: 30px !important;
+  padding: 5px 9px;
+  font-size: 13px;
+}
+.artToolbar > div {
+  border-radius: 10px;
+  gap: 4px;
+  background: #10182b;
+  padding: 4px;
+}
+.artBox button[aria-pressed="true"] {
+  background: #354575;
+  color: #e1ebff;
+}
+.plVisual .artBox {
+  max-width: 960px;
+  margin: 15px auto 0;
+}
+@media (max-width: 1100px) {
+  .adGrid,
+  .adPair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .adEmpty {
+    min-height: 255px;
+  }
+}
+@media (max-width: 620px) {
+  #advisor .card {
+    padding: 15px;
+  }
+  #advisor .heading > .group {
+    gap: 6px;
+  }
+  .adFields {
+    grid-template-columns: 1fr;
+  }
+  .adTitle > div:first-child {
+    font-size: 15px;
+  }
+  #advisor .adMode {
+    width: 100%;
+  }
+  #advisor .adMode button {
+    flex: 1;
+  }
+  #advisor .adApprove button {
+    width: 100%;
+  }
+  .artBox .artToolbar button {
+    padding: 4px 7px;
+    font-size: 12px;
+  }
+  .artToolbar {
+    gap: 3px;
+  }
+}
+
+/* The planning tools are separate from plan confirmation. */
+.stBar,
+.stGroup,
+.stStats,
+.stSteps,
+.stSteps button,
+.stRoute .adBar b {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stBar {
+  justify-content: space-between;
+  border-block: 1px solid #23304a;
+  padding: 7px 0;
+  margin: -4px 0 16px;
+}
+.stGroup {
+  gap: 4px;
+}
+#advisor .stGroup button {
+  color: #c2d3f0;
+  font-size: 14px;
+  padding: 9px 12px;
+}
+#advisor .stGroup:first-child button:first-child {
+  color: #b4afff;
+}
+.stPanel {
+  background: linear-gradient(136deg, #192440, #101929 49%, #121d30);
+  border-radius: 16px;
+}
+.stPanel p,
+.stPanel small,
+.stPanel summary {
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+  color: #b4c4df;
+}
+.stPanel small {
+  font-size: 13px;
+  color: #a5b6d4;
+}
+.stPanel summary {
+  color: #afaaff;
+  cursor: pointer;
+}
+.stPanel details p {
+  margin: 8px 0;
+}
+.stSteps {
+  gap: 6px;
+  background: #0d1526;
+  border: 1px solid #283852;
+  border-radius: 12px;
+  padding: 5px;
+}
+#advisor .stSteps button {
+  flex: 1;
+  min-width: max-content;
+  justify-content: center;
+  border: 0;
+  padding: 9px 12px;
+  color: #a3b7db;
+}
+#advisor .stSteps .stCurrent {
+  background: #2a355c;
+  color: #f0f4ff;
+}
+.stSteps b,
+.stRoute em {
+  border-radius: 7px;
+  padding: 2px 7px;
+  background: #1d2a44;
+  color: #a5b7d6;
+  font-size: 13px;
+  font-style: normal;
+}
+.stCurrent b,
+.stRoute em {
+  color: white;
+  background: #645bd8;
+}
+.stRoute,
+.stNote {
+  background: #0e1729;
+  border: 1px solid #334562;
+  border-radius: 13px;
+  padding: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.stRoute {
+  height: 100%;
+  align-items: stretch;
+}
+.stRoute strong {
+  font-size: 18px;
+  color: #f1f5ff;
+}
+.stRoute > .adBar b {
+  font-size: 14px;
+  color: #d6dcfa;
+}
+.stRoute > button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.stActive {
+  border-color: #706fce;
+  background: linear-gradient(148deg, #242850, #0e192e 84%);
+}
+.stRoute.stActive em {
+  background: #167a76;
+  color: #adfff8;
+}
+.stStats {
+  gap: 7px 16px;
+  color: #9fb2d2;
+  font-size: 13px;
+  padding: 5px 0;
+}
+.stStats b {
+  color: #cfdcff;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+#advisor label.stCheck {
+  flex-direction: row;
+  align-items: center;
+  cursor: pointer;
+}
+#advisor .stCheck input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: #827bff;
+}
+.stDiff {
+  border-radius: 11px;
+  border: 1px solid #31405c;
+  overflow: hidden;
+}
+.stDiff > div {
+  display: grid;
+  grid-template-columns: minmax(70px, 0.48fr) repeat(2, minmax(0, 1fr));
+  background: #10182a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.stDiff > div:first-child {
+  background: #232e4b;
+}
+.stDiff > div + div {
+  border-top: 1px solid #24334d;
+}
+.stDiff > div > * {
+  padding: 10px 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stDiff strong {
+  color: #9fb2d2;
+  font-weight: 500;
+}
+.stDiff span:last-child {
+  color: #80e0d4;
+}
+.stPanel p.stWarn {
+  color: #f5c885;
+}
+#advisor .stPanel textarea[readonly] {
+  font-family: inherit;
+  color: #bac9e4;
+}
+@media (max-width: 750px) {
+  .stSteps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #advisor .stSteps button {
+    font-size: 13px;
+    min-width: 0;
+    gap: 6px;
+    padding: 8px 4px;
+  }
+  .stRoute {
+    padding: 14px;
+  }
+  .stDiff > div > * {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .stDiff > div {
+    grid-template-columns: minmax(60px, 0.62fr) repeat(2, minmax(0, 1fr));
+  }
+  #advisor .stGroup button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .stGroup {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+}
+.stFacts {
+  display: grid;
+  gap: 7px;
+  border-block: 1px solid #293954;
+  padding: 11px 0;
+}
+.stFacts > div {
+  display: grid;
+  grid-template-columns: 75px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  font-size: 13px;
+  line-height: 1.58;
+}
+.stFacts span {
+  color: #96adce;
+}
+.stFacts b {
+  color: #d3e2fe;
+  font-weight: 500;
+}
+.stActive .stFacts b {
+  color: #9fe8de;
+}
