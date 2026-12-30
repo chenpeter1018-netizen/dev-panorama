@@ -1,162 +1,147 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  />
-  <title>Dev Panorama · AI project dashboard</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      background: #102234;
-      color: #f7fbff;
-      font:
-        16px/1.8 "Microsoft YaHei",
-        sans-serif;
-    }
-    main {
-      max-width: 1180px;
-      margin: auto;
-      padding: 28px 5vw;
-    }
-    header,
-    footer,
-    .line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    header b {
-      font: 700 21px Arial;
-    }
-    i,
-    em,
-    a {
-      color: #76e1c5;
-      font-style: normal;
-    }
-    small,
-    footer {
-      color: #aec2d1;
-      font-size: 14px;
-    }
-    section {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 6%;
-      align-items: center;
-      padding: 10vh 0;
-    }
-    h1 {
-      font-size: clamp(34px, 4vw, 58px);
-      line-height: 1.3;
-      letter-spacing: -0.04em;
-      margin: 16px 0;
-    }
-    p {
-      color: #bfcedd;
-      max-width: 450px;
-    }
-    a {
-      display: inline-block;
-      background: #76e1c5;
-      color: #102234;
-      padding: 12px 22px;
-      border-radius: 9px;
-      font-weight: bold;
-      text-decoration: none;
-      margin-top: 18px;
-    }
-    a:hover {
-      background: #abffe7;
-    }
-    article {
-      border: 1px solid #35546a;
-      border-radius: 22px;
-      background: #192f44;
-      padding: 28px;
-      box-shadow: 0 30px 70px #091827;
-    }
-    article p {
-      border-left: 2px solid #4c7883;
-      padding-left: 18px;
-      margin: 24px 0;
-    }
-    article b {
-      color: white;
-    }
-    footer {
-      border-top: 1px solid #35546a;
-      padding-top: 24px;
-    }
-    @media (max-width: 800px) {
-      section {
-        grid-template-columns: 1fr;
-        padding: 42px 0;
-        gap: 36px;
-      }
-    }
-    header a,
-    footer a {
-      margin: 0;
-      padding: 0;
-      background: none;
-      color: #76e1c5;
-    }
-    header a:hover,
-    footer a:hover {
-      background: none;
-      text-decoration: underline;
-    }
-  </style>
-  <main>
-    <header>
-      <b><i>◩</i> Dev Panorama</b
-      ><small>AI project dashboard　 /　Preview 02</small
-      ><a href="index.html">中文</a>
-    </header>
-    <section>
-      <div>
-        <em>For people building software with AI</em>
-        <h1>Switch AI tools.<br />Pick up where you left off.</h1>
-        <p>
-          See who changed the code, what still needs testing and which task
-          comes next. Follow a handoff between two AI tools in a sample booking
-          project.
-        </p>
-        <a href="../index.en.html">Try the demo　→</a>
-        <p><small>No login required · Sample data · Simulated agents</small></p>
-      </div>
-      <article>
-        <div class="line">
-          <small>Shiguang Studio / Task 07</small><em>Setup pending</em>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thoth Console — Local-first AI project dashboard</title>
+  <meta name="description" content="Track ideas, tasks and decisions across AI coding tools. See what changed, what was tested and where to pick up next.">
+  <meta name="theme-color" content="#070d1f">
+  <link rel="canonical" href="https://thothai.net/index.en.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://thothai.net/">
+  <link rel="alternate" hreflang="en" href="https://thothai.net/index.en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Thoth Console — Local-first AI project dashboard">
+  <meta property="og:description" content="Track ideas, tasks and decisions across AI coding tools. See what changed, what was tested and where to pick up next.">
+  <meta property="og:url" content="https://thothai.net/index.en.html">
+  <meta property="og:image" content="https://thothai.net/media/thoth-en.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="media/compass.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="media/compass.svg" width="36" height="36" alt="">Thoth Console</a>
+    <nav aria-label="Main">
+      <a href="#log">Handoff demo</a>
+      <a href="#product">Product tour</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="links">
+      <a href="index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+      <a class="repo" href="https://github.com/chenpeter1018-netizen/dev-panorama">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="top">
+    <div class="atlas">
+      <h1><img class="sky" fetchpriority="high" src="media/thoth-en.webp" width="1914" height="822" alt="Thoth Console — Local-first AI project dashboard"></h1>
+      <div class="pitch">
+        <p>Track progress across AI coding tools.</p>
+        <div class="actions">
+          <a class="pill" href="demo/index.en.html">Try the demo <span aria-hidden="true">→</span></a>
+          <a class="pill outline" href="#download">Downloads <span aria-hidden="true">↓</span></a>
         </div>
-        <h2>Booking confirmation SMS</h2>
-        <p>
-          <b>14:10　Codex</b><br />Implemented SMS sending. All three mock tests
-          passed.
-        </p>
-        <p>
-          <b>14:32　Claude Code</b><br />SMS_KEY is missing in the test
-          environment. Live delivery is unverified.
-        </p>
-        <div class="line"><em>Next</em><span>Check test settings</span></div>
-      </article>
+      </div>
+    </div>
+    <section class="console wrap" id="log" aria-label="Handoff demo">
+      <div class="bar">
+        <strong><span class="light"></span>Shiguang Studio</strong>
+        <span class="crumb">Photography bookings</span>
+        <small>Sample project</small>
+      </div>
+      <div class="dashboard">
+        <div class="progress">
+          <small>Booking launch</small>
+          <div class="dial"><div><b>6</b> / 10<small>accepted</small></div></div>
+          <p>1 in review · 1 blocked · 2 open</p>
+        </div>
+        <div class="route">
+          <small>T-07　/　Log · Pick a time to view a report</small>
+          <h2>Booking confirmation SMS</h2>
+          <div class="stages" role="group" aria-label="Select a checkpoint">
+            <button type="button" aria-pressed="false" aria-controls="event-0"><time>13:40</time><i></i><b>Codex</b>Scope agreed</button>
+            <button type="button" aria-pressed="false" aria-controls="event-1"><time>14:10</time><i></i><b>Codex</b>Implemented</button>
+            <button type="button" aria-pressed="true" aria-controls="event-2"><time>14:32</time><i></i><b>Claude Code</b>Handoff</button>
+          </div>
+        </div>
+        <div class="report" aria-live="polite">
+          <div id="event-0" hidden>
+            <small>Codex　/　13:40</small>
+            <h3>Send one booking confirmation</h3>
+            <p>The studio needs a receipt for successful bookings. One text per booking, with no marketing.</p>
+            <p><b>Next</b>　Build the notification and test it with sample data.</p>
+          </div>
+          <div id="event-1" hidden>
+            <small>Codex　/　14:10</small>
+            <h3>3 mock tests passed</h3>
+            <p>Updated src/notify.ts and tests/notify.test.ts. The simulation passed. Real delivery is unverified.</p>
+            <p><b>For Claude Code</b>　Check whether the test environment is ready.</p>
+          </div>
+          <div id="event-2" >
+            <small>Claude Code　/　14:32</small>
+            <h3>SMS configuration missing</h3>
+            <p>Rechecked all 3 mock tests. SMS_KEY is missing from the test environment. No live text has been sent.</p>
+            <p><b>Next</b>　Ask the project owner to check settings before testing delivery.</p>
+          </div>
+        </div>
+      </div>
+      <div class="bar strip">
+        <span>Try capturing an idea and moving it to the task queue.</span>
+        <a href="demo/index.en.html">Open full demo →</a>
+      </div>
     </section>
-    <footer>
-      <a href="https://github.com/chenpeter1018-netizen/dev-panorama">GitHub</a
-      ><a
-        href="https://github.com/chenpeter1018-netizen/dev-panorama/archive/refs/tags/v0.1.0-preview.2.zip"
-        >Download ZIP</a
-      ><span>Dev Panorama　v0.1.0-preview.2</span
-      ><span
-        >MIT preview · Annual Pro plans are in development. No sales yet.</span
-      >
-    </footer>
+    <section class="tour wrap" id="product">
+      <div>
+        <small class="eyebrow">01　/　Local development build</small>
+        <h2>One project.<br>Shared memory.</h2>
+        <div class="views" role="group" aria-label="Choose a screen">
+          <button type="button" aria-pressed="true" aria-controls="overview">
+            <span>Overview</span><b>How far along are we?</b><em>Catch up in 30 seconds. See your current milestone, accepted tasks and blockers together.</em></button>
+          <button type="button" aria-pressed="false" aria-controls="tasks">
+            <span>Ideas & tasks</span><b>A new idea mid-task?</b><em>Capture it now, then decide when to queue it. Adding an idea never starts an AI or interrupts work.</em></button>
+          <button type="button" aria-pressed="false" aria-controls="handoff">
+            <span>Handoffs</span><b>Switching tools?</b><em>Find the changed files, test results and next steps in the last report. Take that context to your next AI tool.</em></button>
+        </div>
+      </div>
+      <div class="plates">
+        <figure id="overview" >
+          <a href="media/overview-en.webp" aria-label="Enlarge · Overview"><img loading="lazy" alt="Overview · Dev Panorama" src="media/overview-en.webp" width="1440" height="1180"></a>
+          <figcaption>Development screenshot · Formerly Dev Panorama · Sample data <a href="media/overview-en.webp">Enlarge <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        <figure id="tasks" hidden>
+          <a href="media/tasks-en.webp" aria-label="Enlarge · Ideas & tasks"><img loading="lazy" alt="Ideas & tasks · Dev Panorama" src="media/tasks-en.webp" width="1440" height="1060"></a>
+          <figcaption>Development screenshot · Formerly Dev Panorama · Sample data <a href="media/tasks-en.webp">Enlarge <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        <figure id="handoff" hidden>
+          <a href="media/handoff-en.webp" aria-label="Enlarge · Handoffs"><img loading="lazy" alt="Handoffs · Dev Panorama" src="media/handoff-en.webp" width="1440" height="1110"></a>
+          <figcaption>Development screenshot · Formerly Dev Panorama · Sample data <a href="media/handoff-en.webp">Enlarge <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="faq wrap" id="faq">
+      <div><small class="eyebrow">02　/　Getting started</small><h2>Questions</h2></div>
+      <div><details><summary>Do I need an account or API key?</summary><p>No. The demo uses a fictional photo studio. Add ideas, reorder tasks and explore handoffs. Changes stay in this browser. Use “Reset demo” to clear them.</p></details>
+        <details><summary>How do I connect Codex or Claude Code?</summary><p>The online demo simulates a handoff. The local development build offers Skill, MCP and CLI integrations. Configure and authorize each tool separately. A handoff prompt can also help you review scope before resuming.</p></details>
+        <details><summary>What can I download and use at work?</summary><p>The public download is the original Dev Panorama offline demo under MIT. Thoth Console permits free personal and internal business use. Resale, commercial distribution and paid hosting for others require separate permission. <a href="LICENSE.txt">Read the new terms <span aria-hidden="true">↗</span></a></p></details>
+        <details><summary>Is the Pro assistant available?</summary><p>Pro is in planning and is not for sale. Planned features include project Q&A, spoken briefings and recording tasks or expenses after confirmation. The assistant will not edit your source code.</p></details></div>
+    </section>
+    <section id="download">
+      <div class="wrap">
+        <small class="eyebrow">03　/　Downloads</small>
+        <h2>Start with one small project.</h2>
+        <p>No sign-in. Unzip the download and open index.en.html to try it offline.</p>
+        <div class="actions">
+          <a class="pill" href="thoth-demo.zip" download>Download demo ZIP ↓</a>
+          <a class="pill outline" href="demo/index.en.html">Try online →</a>
+        </div>
+        <p class="version"><a href="https://github.com/chenpeter1018-netizen/dev-panorama/tree/v0.1.0-preview.2">Dev Panorama v0.1.0-preview.2</a>　·　<a href="LICENSE-MIT-legacy.txt">MIT</a>　·　Updated legacy demo, no desktop installer</p>
+      </div>
+    </section>
   </main>
+  <footer class="wrap">
+    <div><a class="brand" href="#top"><img src="media/compass.svg" width="32" height="32" alt="">Thoth Console</a>
+    <p>Give every project a lasting memory, a clear map, an evolving plan and an AI team ready to pick up where you left off.</p></div>
+    <div class="links"><a href="LICENSE.txt">License</a><a href="https://github.com/chenpeter1018-netizen/dev-panorama">GitHub <span aria-hidden="true">↗</span></a><a href="#top">Top ↑</a></div>
+  </footer>
+</body>
 </html>

@@ -1,154 +1,147 @@
 <!doctype html>
 <html lang="zh-CN">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  />
-  <title>Dev Panorama · AI 开发全景台</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      background: #102234;
-      color: #f7fbff;
-      font:
-        16px/1.8 "Microsoft YaHei",
-        sans-serif;
-    }
-    main {
-      max-width: 1180px;
-      margin: auto;
-      padding: 28px 5vw;
-    }
-    header,
-    footer,
-    .line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    header b {
-      font: 700 21px Arial;
-    }
-    i,
-    em,
-    a {
-      color: #76e1c5;
-      font-style: normal;
-    }
-    small,
-    footer {
-      color: #aec2d1;
-      font-size: 14px;
-    }
-    section {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 6%;
-      align-items: center;
-      padding: 10vh 0;
-    }
-    h1 {
-      font-size: clamp(34px, 4vw, 58px);
-      line-height: 1.3;
-      letter-spacing: -0.04em;
-      margin: 16px 0;
-    }
-    p {
-      color: #bfcedd;
-      max-width: 450px;
-    }
-    a {
-      display: inline-block;
-      background: #76e1c5;
-      color: #102234;
-      padding: 12px 22px;
-      border-radius: 9px;
-      font-weight: bold;
-      text-decoration: none;
-      margin-top: 18px;
-    }
-    a:hover {
-      background: #abffe7;
-    }
-    article {
-      border: 1px solid #35546a;
-      border-radius: 22px;
-      background: #192f44;
-      padding: 28px;
-      box-shadow: 0 30px 70px #091827;
-    }
-    article p {
-      border-left: 2px solid #4c7883;
-      padding-left: 18px;
-      margin: 24px 0;
-    }
-    article b {
-      color: white;
-    }
-    footer {
-      border-top: 1px solid #35546a;
-      padding-top: 24px;
-    }
-    @media (max-width: 800px) {
-      section {
-        grid-template-columns: 1fr;
-        padding: 42px 0;
-        gap: 36px;
-      }
-    }
-    header a,
-    footer a {
-      margin: 0;
-      padding: 0;
-      background: none;
-      color: #76e1c5;
-    }
-    header a:hover,
-    footer a:hover {
-      background: none;
-      text-decoration: underline;
-    }
-  </style>
-  <main>
-    <header>
-      <b><i>◩</i> Dev Panorama</b><small>AI 开发全景台　 /　预览版 02</small
-      ><a href="index.en.html">English</a>
-    </header>
-    <section>
-      <div>
-        <em>为使用 AI 开发产品的人设计</em>
-        <h1>换个 AI，<br />也知道从哪儿接着做。</h1>
-        <p>
-          谁改了代码，哪一步还没验证，下一个想法排在哪儿？打开摄影工作室的预约网站案例，跟着一次跨工具交接找答案。
-        </p>
-        <a href="../index.html">体验交互案例　→</a>
-        <p><small>无需登录 · 使用模拟数据 · 暂未接入真实 Agent</small></p>
-      </div>
-      <article>
-        <div class="line">
-          <small>拾光预约　/　任务 07</small><em>等待配置</em>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>托特控制台 · Thoth Console — AI 开发全景台</title>
+  <meta name="description" content="用托特控制台记录想法、追踪开发任务、查看 AI 执行回执。换个 AI 工具，依然知道从哪儿接着做。">
+  <meta name="theme-color" content="#070d1f">
+  <link rel="canonical" href="https://thothai.net/">
+  <link rel="alternate" hreflang="zh-CN" href="https://thothai.net/">
+  <link rel="alternate" hreflang="en" href="https://thothai.net/index.en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="托特控制台 · Thoth Console — AI 开发全景台">
+  <meta property="og:description" content="用托特控制台记录想法、追踪开发任务、查看 AI 执行回执。换个 AI 工具，依然知道从哪儿接着做。">
+  <meta property="og:url" content="https://thothai.net/">
+  <meta property="og:image" content="https://thothai.net/media/thoth-zh.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="media/compass.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="media/compass.svg" width="36" height="36" alt="">Thoth Console</a>
+    <nav aria-label="主导航">
+      <a href="#log">交接演示</a>
+      <a href="#product">产品导览</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="links">
+      <a href="index.en.html" lang="en" hreflang="en">English</a>
+      <a class="repo" href="https://github.com/chenpeter1018-netizen/dev-panorama">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="top">
+    <div class="atlas">
+      <h1><img class="sky" fetchpriority="high" src="media/thoth-zh.webp" width="1914" height="822" alt="托特控制台 · Thoth Console — AI 开发全景台"></h1>
+      <div class="pitch">
+        <p>记录项目进度，换个 AI 也能接着做。</p>
+        <div class="actions">
+          <a class="pill" href="demo/index.html">体验交互案例 <span aria-hidden="true">→</span></a>
+          <a class="pill outline" href="#download">下载与版本 <span aria-hidden="true">↓</span></a>
         </div>
-        <h2>预约成功短信通知</h2>
-        <p><b>14:10　Codex</b><br />完成发送逻辑，3 项模拟测试通过。</p>
-        <p>
-          <b>14:32　Claude Code</b><br />测试环境缺少
-          SMS_KEY，真实送达情况待验证。
-        </p>
-        <div class="line"><em>下一步</em><span>核对测试环境配置</span></div>
-      </article>
+      </div>
+    </div>
+    <section class="console wrap" id="log" aria-label="交接演示">
+      <div class="bar">
+        <strong><span class="light"></span>拾光预约</strong>
+        <span class="crumb">摄影工作室预约网站</span>
+        <small>交接演示 · 示例数据</small>
+      </div>
+      <div class="dashboard">
+        <div class="progress">
+          <small>里程碑 · 预约上线</small>
+          <div class="dial"><div><b>6</b> / 10<small>已验收</small></div></div>
+          <p>待验收 1　阻塞 1　待办 2</p>
+        </div>
+        <div class="route">
+          <small>T-07　/　开发记录 · 点时间看回执</small>
+          <h2>预约成功短信通知</h2>
+          <div class="stages" role="group" aria-label="选择一条开发记录">
+            <button type="button" aria-pressed="false" aria-controls="event-0"><time>13:40</time><i></i><b>Codex</b>确认需求</button>
+            <button type="button" aria-pressed="false" aria-controls="event-1"><time>14:10</time><i></i><b>Codex</b>实现与测试</button>
+            <button type="button" aria-pressed="true" aria-controls="event-2"><time>14:32</time><i></i><b>Claude Code</b>接手验证</button>
+          </div>
+        </div>
+        <div class="report" aria-live="polite">
+          <div id="event-0" hidden>
+            <small>Codex　/　13:40</small>
+            <h3>只在预约成功后发短信</h3>
+            <p>工作室希望顾客收到预约凭证。已确认只发一次通知，不发营销短信。</p>
+            <p><b>下一步</b>　实现通知逻辑，先用模拟数据测试。</p>
+          </div>
+          <div id="event-1" hidden>
+            <small>Codex　/　14:10</small>
+            <h3>3 项模拟测试通过</h3>
+            <p>已修改 src/notify.ts 和 tests/notify.test.ts。模拟发送通过，真实送达还没验证。</p>
+            <p><b>交给 Claude Code</b>　检查测试环境，确认能否验证送达。</p>
+          </div>
+          <div id="event-2" >
+            <small>Claude Code　/　14:32</small>
+            <h3>缺少短信服务配置</h3>
+            <p>已复核 3 项模拟测试。测试环境缺少 SMS_KEY，尚未发送真实短信。</p>
+            <p><b>下一步</b>　请项目负责人核对配置，再验证送达。</p>
+          </div>
+        </div>
+      </div>
+      <div class="bar strip">
+        <span>试试在案例里记下想法，再把它加入任务队列。</span>
+        <a href="demo/index.html">打开案例工作台 →</a>
+      </div>
     </section>
-    <footer>
-      <a href="https://github.com/chenpeter1018-netizen/dev-panorama">GitHub</a
-      ><a
-        href="https://github.com/chenpeter1018-netizen/dev-panorama/archive/refs/tags/v0.1.0-preview.2.zip"
-        >下载 ZIP</a
-      ><span>Dev Panorama　v0.1.0-preview.2</span
-      ><span>MIT 开源预览版 · Pro 年费会员筹备中，暂未开放购买</span>
-    </footer>
+    <section class="tour wrap" id="product">
+      <div>
+        <small class="eyebrow">01　/　本地开发版导览</small>
+        <h2>项目有记忆，<br>交接有依据。</h2>
+        <div class="views" role="group" aria-label="选择界面">
+          <button type="button" aria-pressed="true" aria-controls="overview">
+            <span>项目全景</span><b>进度到哪了？</b><em>看本期目标、已验收的任务和还卡着的事，30 秒找回开发进度。</em></button>
+          <button type="button" aria-pressed="false" aria-controls="tasks">
+            <span>想法与任务</span><b>突然有个新想法？</b><em>先记下来，想清楚再加入队列。排队不会启动 AI，也不会打断手里的任务。</em></button>
+          <button type="button" aria-pressed="false" aria-controls="handoff">
+            <span>跨工具交接</span><b>换个工具怎么接着做？</b><em>从上次回执里找到改动文件、验证结果和下一步。把接手提示词交给新的 AI 工具。</em></button>
+        </div>
+      </div>
+      <div class="plates">
+        <figure id="overview" >
+          <a href="media/overview-zh.webp" aria-label="查看原图 · 项目全景"><img loading="lazy" alt="项目全景 · Dev Panorama" src="media/overview-zh.webp" width="1440" height="1180"></a>
+          <figcaption>开发版截图 · 旧名称 Dev Panorama · 示例数据 <a href="media/overview-zh.webp">放大 <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        <figure id="tasks" hidden>
+          <a href="media/tasks-zh.webp" aria-label="查看原图 · 想法与任务"><img loading="lazy" alt="想法与任务 · Dev Panorama" src="media/tasks-zh.webp" width="1440" height="1060"></a>
+          <figcaption>开发版截图 · 旧名称 Dev Panorama · 示例数据 <a href="media/tasks-zh.webp">放大 <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        <figure id="handoff" hidden>
+          <a href="media/handoff-zh.webp" aria-label="查看原图 · 跨工具交接"><img loading="lazy" alt="跨工具交接 · Dev Panorama" src="media/handoff-zh.webp" width="1440" height="1110"></a>
+          <figcaption>开发版截图 · 旧名称 Dev Panorama · 示例数据 <a href="media/handoff-zh.webp">放大 <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="faq wrap" id="faq">
+      <div><small class="eyebrow">02　/　使用指南</small><h2>常见问题</h2></div>
+      <div><details><summary>需要登录或配置模型吗？</summary><p>不需要。在线案例使用虚构的摄影工作室项目。你可以添加想法、调整任务顺序、查看团队交接。记录保存在当前浏览器，可用“重置案例”清除。</p></details>
+        <details><summary>怎样接入 Codex 或 Claude Code？</summary><p>线上案例只模拟交接。本地开发版提供 Skill、MCP 和命令行入口，各工具需要分别接入并授权。也可以先复制接手提示词，核对项目、任务和权限后再继续。</p></details>
+        <details><summary>能下载什么版本？公司可以用吗？</summary><p>目前公开下载的是旧版 Dev Panorama 离线案例，沿用 MIT 许可。新版托特控制台允许个人和企业免费内部使用。转售、商业分发或对外收费托管需要单独授权。 <a href="LICENSE.txt">查看新版许可 <span aria-hidden="true">↗</span></a></p></details>
+        <details><summary>Pro 项目管家开放了吗？</summary><p>还在规划中，暂未开放购买。计划支持用自然语言询问项目进展、听简报，以及确认后登记任务和费用。项目管家不替你修改源代码。</p></details></div>
+    </section>
+    <section id="download">
+      <div class="wrap">
+        <small class="eyebrow">03　/　下载与版本</small>
+        <h2>从一个小项目开始。</h2>
+        <p>无需登录。下载后解压，打开 index.html 即可离线体验。</p>
+        <div class="actions">
+          <a class="pill" href="thoth-demo.zip" download>下载离线案例 ZIP ↓</a>
+          <a class="pill outline" href="demo/index.html">在线体验 →</a>
+        </div>
+        <p class="version"><a href="https://github.com/chenpeter1018-netizen/dev-panorama/tree/v0.1.0-preview.2">Dev Panorama v0.1.0-preview.2</a>　·　<a href="LICENSE-MIT-legacy.txt">MIT</a>　·　旧版案例修订版，非新版安装包</p>
+      </div>
+    </section>
   </main>
+  <footer class="wrap">
+    <div><a class="brand" href="#top"><img src="media/compass.svg" width="32" height="32" alt="">Thoth Console</a>
+    <p>让每一个项目都拥有完整的记忆、清晰的地图、持续的计划，以及随时可以接手的 AI 开发团队。</p></div>
+    <div class="links"><a href="LICENSE.txt">新版许可</a><a href="https://github.com/chenpeter1018-netizen/dev-panorama">GitHub <span aria-hidden="true">↗</span></a><a href="#top">回到顶部 ↑</a></div>
+  </footer>
+</body>
 </html>
