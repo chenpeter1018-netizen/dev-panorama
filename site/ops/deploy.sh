@@ -37,6 +37,9 @@ for page in ['index.html', 'index.en.html']:
 for screen in ['thoth', 'overview', 'tasks', 'handoff']:
     for lang in ['zh', 'en']:
         files.append(f'media/{screen}-{lang}.webp')
+for lang in ['zh', 'en']:
+    for width in (800, 1280, 1914):
+        files.append(f'media/thoth-{lang}-{width}.avif')
 manifest = hashlib.sha256()
 with zipfile.ZipFile(Path(path) / 'site.zip') as archive:
     for name in sorted(files):
@@ -70,6 +73,7 @@ thothai.net {
     header @main Content-Security-Policy "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'"
     header /demo/* Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
     header /media/* Cache-Control "public, max-age=3600"
+    header /media/*.avif Content-Type image/avif
     file_server
 }
 CFG

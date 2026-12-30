@@ -24,7 +24,8 @@ nav { gap:clamp(24px,3vw,50px); color:#e1e2ea }
 .repo:hover,.outline:hover { border-color:var(--gold) }
 #top { scroll-margin-top:90px }
 .atlas { margin:-14px auto 0; max-width:2120px; position:relative; isolation:isolate; text-align:center }
-.sky { width:100%; mask-image:linear-gradient(transparent 0%,#000 11%,#000 86%,transparent 100%) }
+.wordmark { position:absolute; inset:34% 0 auto; font:normal min(8vw,170px)/1 var(--serif) }
+.sky { position:relative; width:100%; color:transparent; mask-image:linear-gradient(transparent 0%,#000 11%,#000 86%,transparent 100%) }
 .pitch { position:absolute; inset:60% 0 auto; text-shadow:0 1px 8px #000,0 0 12px #000 }
 .pitch p { font-size:clamp(16px,1.35vw,24px); font-weight:500; letter-spacing:.05em }
 :lang(en) .pitch p { letter-spacing:.01em }

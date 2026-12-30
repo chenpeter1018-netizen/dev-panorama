@@ -34,7 +34,14 @@
   </header>
   <main id="top">
     <div class="atlas">
-      <h1><img class="sky" fetchpriority="high" src="media/thoth-zh.webp" width="1914" height="822" alt="托特控制台 · Thoth Console — AI 开发全景台"></h1>
+      <h1>
+        <span class="wordmark" aria-hidden="true">Thoth Console</span>
+        <picture>
+          <source type="image/avif" media="(max-width: 600px)" srcset="media/thoth-zh-800.avif">
+          <source type="image/avif" srcset="media/thoth-zh-1280.avif 1280w, media/thoth-zh-1914.avif 1914w" sizes="(max-width: 1500px) 1280px, 1914px">
+          <img class="sky" fetchpriority="high" src="media/thoth-zh.webp" width="1914" height="822" alt="托特控制台 · Thoth Console — AI 开发全景台">
+        </picture>
+      </h1>
       <div class="pitch">
         <p>记录项目进度，换个 AI 也能接着做。</p>
         <div class="actions">
@@ -105,15 +112,15 @@
       </div>
       <div class="plates">
         <figure id="overview" >
-          <a href="media/overview-zh.webp" aria-label="查看原图 · 项目全景"><img loading="lazy" alt="项目全景 · Dev Panorama" src="media/overview-zh.webp" width="1440" height="1180"></a>
+          <a href="media/overview-zh.webp" aria-label="查看原图 · 项目全景"><img loading="lazy" fetchpriority="low" alt="项目全景 · Dev Panorama" src="media/overview-zh.webp" width="1440" height="1180"></a>
           <figcaption>开发版截图 · 旧名称 Dev Panorama · 示例数据 <a href="media/overview-zh.webp">放大 <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
         <figure id="tasks" hidden>
-          <a href="media/tasks-zh.webp" aria-label="查看原图 · 想法与任务"><img loading="lazy" alt="想法与任务 · Dev Panorama" src="media/tasks-zh.webp" width="1440" height="1060"></a>
+          <a href="media/tasks-zh.webp" aria-label="查看原图 · 想法与任务"><img loading="lazy" fetchpriority="low" alt="想法与任务 · Dev Panorama" src="media/tasks-zh.webp" width="1440" height="1060"></a>
           <figcaption>开发版截图 · 旧名称 Dev Panorama · 示例数据 <a href="media/tasks-zh.webp">放大 <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
         <figure id="handoff" hidden>
-          <a href="media/handoff-zh.webp" aria-label="查看原图 · 跨工具交接"><img loading="lazy" alt="跨工具交接 · Dev Panorama" src="media/handoff-zh.webp" width="1440" height="1110"></a>
+          <a href="media/handoff-zh.webp" aria-label="查看原图 · 跨工具交接"><img loading="lazy" fetchpriority="low" alt="跨工具交接 · Dev Panorama" src="media/handoff-zh.webp" width="1440" height="1110"></a>
           <figcaption>开发版截图 · 旧名称 Dev Panorama · 示例数据 <a href="media/handoff-zh.webp">放大 <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
       </div>
